@@ -112,12 +112,14 @@ must(await sb.from("item_suits_type").insert(typeRows), "item_suits_type");
 must(await sb.from("bundle_items").insert(bundleLinkRows), "bundle_items");
 
 // 5. Portfolio -----------------------------------------------------------------
+const portfolioType = { house: "residential", interior: "interior", landscape: "landscape", commercial: "commercial" };
 must(
   await sb.from("portfolio_projects").upsert(
     portfolio.map((p) => {
       const ba = portfolioWithBeforeAfter.includes(p.slug);
       return {
         slug: p.slug, title: p.title, location: p.location, area_sqft: p.area_sqft, year: p.year,
+        project_type_id: typeId[portfolioType[p.art]],
         description: p.description, cover_image: `/images/portfolio/${p.slug}.svg`,
         before_image: ba ? `/images/portfolio/${p.slug}-before.svg` : null,
         after_image: ba ? `/images/portfolio/${p.slug}-after.svg` : null,

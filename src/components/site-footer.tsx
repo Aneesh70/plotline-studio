@@ -1,9 +1,20 @@
+import Link from "next/link";
+
+const links = [
+  ["/plans", "Plans"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/about", "About"], ["/contact", "Contact"],
+];
+
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-8 text-sm text-muted-foreground">
-        <span className="font-heading text-lg font-semibold text-foreground">Plotline Studio</span>
-        <span>Designed to fit your plot.</span>
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-4 py-8 text-sm text-muted-foreground">
+        <div>
+          <span className="font-heading text-lg font-semibold text-foreground">Plotline Studio</span>
+          <p>Designed to fit your plot.</p>
+        </div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+          {links.map(([href, label]) => <Link key={href} href={href} className="hover:text-foreground hover:underline">{label}</Link>)}
+        </nav>
       </div>
     </footer>
   );

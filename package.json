@@ -10,7 +10,8 @@
     "seed": "node --env-file=.env.local scripts/seed.mjs",
     "verify:db": "node --env-file=.env.local scripts/verify-db.mjs",
     "verify:auth": "node --env-file=.env.local scripts/verify-auth.mjs",
-    "e2e:auth": "node --env-file=.env.local scripts/e2e-auth.mjs"
+    "e2e:auth": "node --env-file=.env.local scripts/e2e-auth.mjs",
+    "e2e:public": "node --env-file=.env.local scripts/e2e-public.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
