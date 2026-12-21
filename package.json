@@ -11,7 +11,9 @@
     "verify:db": "node --env-file=.env.local scripts/verify-db.mjs",
     "verify:auth": "node --env-file=.env.local scripts/verify-auth.mjs",
     "e2e:auth": "node --env-file=.env.local scripts/e2e-auth.mjs",
-    "e2e:public": "node --env-file=.env.local scripts/e2e-public.mjs"
+    "e2e:public": "node --env-file=.env.local scripts/e2e-public.mjs",
+    "verify:catalog": "node --env-file=.env.local scripts/verify-catalog.mjs",
+    "e2e:catalog": "node --env-file=.env.local scripts/e2e-catalog.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

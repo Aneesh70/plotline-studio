@@ -84,19 +84,19 @@
 **Exit check:** all public pages load from the database without errors.
 
 ## Phase 4: Catalogue, project profile and suitability
-- [ ] Plans and packages list from the database [CAT-1]
-- [ ] Search by name [CAT-3]
-- [ ] Filters: category, price range, bedrooms [CAT-3]
-- [ ] Sorting [CAT-4]
-- [ ] Item detail page with gallery, specs, suits list and slots left [CAT-5]
-- [ ] Empty-result state [CAT-6]
-- [ ] Profile page with project form (type, city, pincode, plot size, floors, budget) [PROF-1]
-- [ ] Validation on the project form [PROF-4]
-- [ ] Active project selection [PROF-2]
-- [ ] "Suits your plot" tag, only on matches [SUIT-1, SUIT-2]
-- [ ] "Suits my plot" filter, with a prompt if no project is saved [SUIT-3]
+- [x] Plans and packages list from the database [CAT-1]
+- [x] Search by name [CAT-3]
+- [x] Filters: category, price range, bedrooms [CAT-3]
+- [x] Sorting [CAT-4]
+- [x] Item detail page with gallery, specs, suits list and slots left [CAT-5]
+- [x] Empty-result state [CAT-6]
+- [x] Profile page with project form (type, city, pincode, plot size, floors, budget) [PROF-1]
+- [x] Validation on the project form [PROF-4]
+- [x] Active project selection [PROF-2]
+- [x] "Suits your plot" tag, only on matches [SUIT-1, SUIT-2]
+- [x] "Suits my plot" filter, with a prompt if no project is saved [SUIT-3]
 
-**Exit check:** AC-1, AC-2, T1, T2 pass.
+**Exit check:** AC-1, AC-2, T1, T2 pass. Verified 2026-12-22: `npm run verify:catalog` (25 pass) and `npm run e2e:catalog` (68 pass).
 
 ## Phase 5: Cart, checkout and bookings
 - [ ] Add to and remove from cart, stored in the database [CART-1, CART-2]
@@ -192,6 +192,9 @@ Record each decision and date here as the project goes.
 | 2026-12-22 | Non-admins opening /admin get a real 403 via forbidden() (experimental authInterrupts) | Matches the PRD wording and the T7 test |
 | 2026-12-22 | Portfolio projects get a project_type_id column (migration 0005) | Needed for the portfolio type filter |
 | 2026-12-22 | Permission checks live in src/lib/auth/dal.ts, with src/proxy.ts only as a first redirect | Next.js docs: do checks next to the data, not only in the proxy |
+| 2026-12-22 | Project plot size is chosen from the 10 listed sizes only, no custom sizes | The "suits" lists are per listed size, so a custom size could never match |
+| 2026-12-22 | URL `?plot=&type=` overrides the saved active project when choosing what suits | Lets visitors try a plot without an account, and keeps links shareable |
+| 2026-12-22 | "Suits" is matched in TypeScript (`src/lib/suit.ts`) over embedded suits rows, rule = plot AND type | One tested function used by list and detail pages; 27 items is small |
 
 ## Blockers
 | Date | Blocker | Owner | Status |
