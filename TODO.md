@@ -8,7 +8,7 @@
 
 | Phase | Name | Status |
 |---|---|---|
-| 0 | Setup and planning | In progress (0a done, 0b pending) |
+| 0 | Setup and planning | In progress (0a and scaffold done; Supabase, GitHub, Vercel pending) |
 | 1 | Database and seed data | Not started |
 | 2 | Authentication and roles | Not started |
 | 3 | Public site | Not started |
@@ -27,9 +27,9 @@
 - [x] Write `PLAN.md` (ordered steps) before any build prompts
 - [x] Write `CLAUDE.md` (stack, brand, security rules, coding conventions)
 - [x] Confirm decisions on PRD open questions (Section 18) (defaults accepted, AI provider changed to Gemini)
-- [ ] Scaffold Next.js (App Router) with TypeScript
-- [ ] Add Tailwind CSS and shadcn/ui
-- [ ] Set brand colours and fonts as theme variables
+- [x] Scaffold Next.js (App Router) with TypeScript
+- [x] Add Tailwind CSS and shadcn/ui
+- [x] Set brand colours and fonts as theme variables
 - [ ] Create Supabase project
 - [x] Add `.env.example`, and add `.env*` to `.gitignore`
 - [x] Create `logs/` folder
