@@ -8,7 +8,7 @@
 
 | Phase | Name | Status |
 |---|---|---|
-| 0 | Setup and planning | In progress (0a and scaffold done; Supabase, GitHub, Vercel pending) |
+| 0 | Setup and planning | Done |
 | 1 | Database and seed data | Not started |
 | 2 | Authentication and roles | Not started |
 | 3 | Public site | Not started |
@@ -35,7 +35,7 @@
 - [x] Create `logs/` folder
 - [x] Create GitHub repository (public) and push the first commit
 - [x] Connect Vercel to the repository and confirm the first deploy
-- [ ] Add Supabase and Gemini keys to environment variables (local and Vercel)
+- [x] Add Supabase keys to environment variables (local and Vercel). Gemini key is added in Phase 7
 
 **Exit check:** app runs locally and the deployed URL loads.
 
