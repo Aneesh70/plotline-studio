@@ -1,0 +1,193 @@
+# Plotline Studio: Execution Checklist (TODO)
+
+**Related:** `PRD.md` (requirements), `PLAN.md` (build plan), `CLAUDE.md` (rules)
+**Rule:** finish and verify each phase before starting the next. IDs in brackets refer to the PRD.
+**Legend:** `[ ]` to do, `[x]` done. Mark a task done only after it has been checked.
+
+## Progress tracker
+
+| Phase | Name | Status |
+|---|---|---|
+| 0 | Setup and planning | In progress (0a done, 0b pending) |
+| 1 | Database and seed data | Not started |
+| 2 | Authentication and roles | Not started |
+| 3 | Public site | Not started |
+| 4 | Catalogue, profile and suitability | Not started |
+| 5 | Cart, checkout and bookings | Not started |
+| 6 | Admin | Not started |
+| 7 | Extended features (Phase B) | Not started |
+| 8 | Own-idea features (Phase C) | Not started |
+| 9 | Security, QA and testing | Not started |
+| 10 | Deploy and submit | Not started |
+
+---
+
+## Phase 0: Setup and planning
+- [x] Create empty project folder and run `git init`
+- [x] Write `PLAN.md` (ordered steps) before any build prompts
+- [x] Write `CLAUDE.md` (stack, brand, security rules, coding conventions)
+- [x] Confirm decisions on PRD open questions (Section 18) (defaults accepted, AI provider changed to Gemini)
+- [ ] Scaffold Next.js (App Router) with TypeScript
+- [ ] Add Tailwind CSS and shadcn/ui
+- [ ] Set brand colours and fonts as theme variables
+- [ ] Create Supabase project
+- [x] Add `.env.example`, and add `.env*` to `.gitignore`
+- [x] Create `logs/` folder
+- [ ] Create GitHub repository (public) and push the first commit
+- [ ] Connect Vercel to the repository and confirm the first deploy
+- [ ] Add Supabase and Gemini keys to environment variables (local and Vercel)
+
+**Exit check:** app runs locally and the deployed URL loads.
+
+## Phase 1: Database and seed data
+- [ ] Create migrations for all tables in PRD Section 7
+- [ ] Add constraints: rating 1 to 5, price at least 0, slots at least 0
+- [ ] Create `profiles` with a role column and a sign-up trigger
+- [ ] Write Row Level Security policies (own rows for clients, public read for catalogue, admin write)
+- [ ] Write the booking function (check slots, decrement, create order, one transaction)
+- [ ] Seed 10 or more plot sizes
+- [ ] Seed project types and categories
+- [ ] Seed 30 or more items with suits lists, prices, areas, bedrooms and images
+- [ ] Include items that suit a single plot size
+- [ ] Include items with 1 to 2 slots
+- [ ] Seed at least two bundles
+- [ ] Seed portfolio projects
+- [ ] Seed an admin and two clients (credentials not committed)
+- [ ] Seed reviews (one item with 3 or more, one with fewer)
+- [ ] Set up storage buckets for images
+
+**Exit check:** queries return 30+ items, 10+ plot sizes and types.
+
+## Phase 2: Authentication and roles
+- [ ] Sign-up page [AUTH-1]
+- [ ] Login and logout [AUTH-1]
+- [ ] Session handling and a current-user helper
+- [ ] Sign-up always creates `client` [AUTH-2]
+- [ ] Redirect logged-out users to login and back afterwards [AUTH-3]
+- [ ] Admin guard on routes and server actions [AUTH-4]
+- [ ] Ownership checks on orders [AUTH-5]
+- [ ] Friendly error messages for wrong credentials and duplicate email
+
+**Exit check:** T6, T7, T8 pass.
+
+## Phase 3: Public site
+- [ ] Site layout, navigation, footer, mobile menu
+- [ ] Home page with hero, plot-size quick finder, featured items
+- [ ] About page (story, pillars, process)
+- [ ] Services page
+- [ ] Portfolio grid with filters
+- [ ] Portfolio detail pages
+- [ ] Contact form saved to the database, with validation and success message [T13]
+- [ ] 404 page, favicon, titles and meta descriptions
+- [ ] Responsive check at 360 px, tablet and desktop
+
+**Exit check:** all public pages load from the database without errors.
+
+## Phase 4: Catalogue, project profile and suitability
+- [ ] Plans and packages list from the database [CAT-1]
+- [ ] Search by name [CAT-3]
+- [ ] Filters: category, price range, bedrooms [CAT-3]
+- [ ] Sorting [CAT-4]
+- [ ] Item detail page with gallery, specs, suits list and slots left [CAT-5]
+- [ ] Empty-result state [CAT-6]
+- [ ] Profile page with project form (type, city, pincode, plot size, floors, budget) [PROF-1]
+- [ ] Validation on the project form [PROF-4]
+- [ ] Active project selection [PROF-2]
+- [ ] "Suits your plot" tag, only on matches [SUIT-1, SUIT-2]
+- [ ] "Suits my plot" filter, with a prompt if no project is saved [SUIT-3]
+
+**Exit check:** AC-1, AC-2, T1, T2 pass.
+
+## Phase 5: Cart, checkout and bookings
+- [ ] Add to and remove from cart, stored in the database [CART-1, CART-2]
+- [ ] Cart page with server-computed totals [CART-3]
+- [ ] Checkout page with fake payment form and a failure test path [CHK-2]
+- [ ] Block empty-cart checkout [CHK-1, T5]
+- [ ] Create order and items, clear cart [CHK-3]
+- [ ] Decrement slots in the same transaction [CHK-4, T3]
+- [ ] Block booking when slots are 0, with "Fully booked" label [CHK-5, T9]
+- [ ] Confirmation page with order reference [CHK-7]
+- [ ] Order history list and detail pages [CHK-6]
+- [ ] Confirm no card data is stored or logged
+
+**Exit check:** AC-3, T3, T5, T9 pass.
+
+## Phase 6: Admin
+- [ ] Admin layout and navigation [ADM-1]
+- [ ] Create and edit plans, packages and consultations with suits multi-select [ADM-2]
+- [ ] Archive or delete items safely
+- [ ] Create and edit portfolio projects [ADM-3]
+- [ ] Create and edit bundles [ADM-4]
+- [ ] Orders and bookings list with filters [ADM-5]
+- [ ] Contact messages list with read status [ADM-6]
+- [ ] Manage plot sizes and project types [ADM-7]
+- [ ] Image upload to storage [ADM-8]
+- [ ] Confirm every admin action rejects non-admin callers
+
+**Exit check:** AC-4 and T4 pass.
+
+## Phase 7: Extended features (Phase B)
+- [ ] "Use my location" fills city and pincode, with denied-permission fallback [PROF-3, T15]
+- [ ] AI suitability checker: parser, server route, label, rate limit [AI-1 to AI-6, T12]
+- [ ] Site visit add-on at Rs 999 with date picker [VISIT-1 to VISIT-3, T14]
+- [ ] Bundles shown in catalogue with savings, and booking reduces slots [BUN-1 to BUN-3]
+- [ ] Reviews: booked-only, one per item, 1 to 5 [REV-1, REV-5, T10, T11]
+- [ ] Average rating and count on item pages [REV-2]
+- [ ] "Clients say" AI summary with tags and label [REV-3, REV-4]
+- [ ] Regenerate the summary when a new review is added
+- [ ] Fallback when the AI call fails
+
+**Exit check:** AC-5 to AC-8 pass.
+
+## Phase 8: Own-idea features (Phase C)
+Pick at least three, in this order.
+- [ ] Cost-per-sq-ft estimator [X-1]
+- [ ] Before/after slider [X-2]
+- [ ] WhatsApp enquiry button [X-3]
+- [ ] PDF brochure [X-4]
+- [ ] Compare plans [X-5]
+- [ ] Match score and recommendations [SUIT-4]
+- [ ] AI project brief [X-6]
+- [ ] Floor-plan viewer [X-7]
+- [ ] Admin dashboard and booking status workflow [ADM-9, CHK-8]
+
+## Phase 9: Security, QA and testing
+- [ ] Review all server actions for authorization checks
+- [ ] Review RLS with two client accounts and one admin
+- [ ] Confirm prices and totals are never trusted from the client
+- [ ] Confirm keys are server-only
+- [ ] Add rate limits to AI and contact endpoints
+- [ ] Run every test T1 to T15 and record Pass or Fail
+- [ ] Fix failures or document them honestly
+- [ ] Check loading, empty and error states on every page
+- [ ] Accessibility pass (alt text, keyboard, contrast)
+- [ ] Performance pass (image sizes, load time)
+- [ ] Scan repository and logs for secrets
+
+**Exit check:** test results recorded, no known security gaps.
+
+## Phase 10: Deploy and submit
+- [ ] Set production environment variables
+- [ ] Deploy and open the live URL in an incognito window
+- [ ] Run the full flow on the live site: sign up, save project, filter, book, view history
+- [ ] Confirm the admin flow on the live site
+- [ ] Confirm the database is awake (free tier)
+- [ ] Export every Claude Code session to `logs/` with `/export`
+- [ ] Remove keys and passwords from logs
+- [ ] Write `README.md`: live URL, stack, database, additions beyond the minimum, 8 to 10 tests with Pass or Fail
+- [ ] Final check: `PRD.md`, `PLAN.md`, `CLAUDE.md`, `TODO.md`, `logs/` and `README.md` are in the repository
+- [ ] Push to the public GitHub repository
+- [ ] Submit the live URL and the GitHub URL
+
+## Decisions log
+Record each decision and date here as the project goes.
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-21 | Stack: Next.js, TypeScript, Tailwind, Supabase, Vercel, Google Gemini API | Fastest path to a secure, relational, deployable product. Gemini chosen because the user has a Gemini key |
+| 2026-12-21 | Brand: Plotline Studio, "Designed to fit your plot." | Name reflects the plot-fit feature |
+
+## Blockers
+| Date | Blocker | Owner | Status |
+|---|---|---|---|
+| | | | |
