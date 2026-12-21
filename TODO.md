@@ -40,7 +40,7 @@
 **Exit check:** app runs locally and the deployed URL loads.
 
 ## Phase 1: Database and seed data
-- [x] Create migrations for all tables in PRD Section 7 (written, not yet applied)
+- [x] Create migrations for all tables in PRD Section 7 (0001 to 0004; 0004 adds API role grants)
 - [ ] Add constraints: rating 1 to 5, price at least 0, slots at least 0
 - [ ] Create `profiles` with a role column and a sign-up trigger
 - [ ] Write Row Level Security policies (own rows for clients, public read for catalogue, admin write)
