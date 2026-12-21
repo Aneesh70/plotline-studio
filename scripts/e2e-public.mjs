@@ -134,16 +134,23 @@ try {
   const bot = (await svc.from("contact_messages").select("id").eq("email", "e2e-bot-test@example.com")).data;
   check("A bot filling the hidden field is not saved", bot.length === 0, `rows=${bot.length}`);
 
-  // Rate limit: five sends counted so far in this server (empty, bad, bad, phone, valid)
-  await page.goto(BASE + "/contact");
-  await page.fill("#name", "E2E Tester");
-  await page.fill("#email", TEST_EMAIL);
-  await page.fill("#message", "Another proper message about a plot.");
-  await page.click("button[type=submit]");
+  // Rate limit: the limit is 5 per 10 minutes per visitor. Four counted so far in this server
+  // (empty, bad email, bad phone, valid; the bot attempt is dropped before the limiter).
+  const send = async () => {
+    await page.goto(BASE + "/contact");
+    await page.fill("#name", "E2E Tester");
+    await page.fill("#email", TEST_EMAIL);
+    await page.fill("#message", "Another proper message about a plot.");
+    await page.click("button[type=submit]");
+  };
+  await send();
+  await page.locator("[role=status]", { hasText: "Message sent" }).waitFor();
+  check("The fifth message in the window is still accepted", true);
+  await send();
   await page.locator("form [role=alert]", { hasText: "several messages" }).waitFor();
-  check("Too many messages in a short time are slowed down", true);
+  check("The sixth message in a short time is slowed down", true);
   const after = (await svc.from("contact_messages").select("id").eq("email", TEST_EMAIL)).data;
-  check("The blocked message was not saved", after.length === 1, `rows=${after.length}`);
+  check("The blocked message was not saved", after.length === 2, `rows=${after.length}`);
 
   // Mobile layout ---------------------------------------------------------------------
   const mobile = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage();

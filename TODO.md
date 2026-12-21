@@ -11,7 +11,7 @@
 | 0 | Setup and planning | Done |
 | 1 | Database and seed data | Done (37 database checks pass) |
 | 2 | Authentication and roles | Done (one Supabase setting for you to change: Confirm email) |
-| 3 | Public site | Not started |
+| 3 | Public site | Done (43 browser checks pass) |
 | 4 | Catalogue, profile and suitability | Not started |
 | 5 | Cart, checkout and bookings | Not started |
 | 6 | Admin | Not started |
@@ -71,15 +71,15 @@
 **Exit check:** T6, T7, T8 pass.
 
 ## Phase 3: Public site
-- [ ] Site layout, navigation, footer, mobile menu
-- [ ] Home page with hero, plot-size quick finder, featured items
-- [ ] About page (story, pillars, process)
-- [ ] Services page
-- [ ] Portfolio grid with filters
-- [ ] Portfolio detail pages
-- [ ] Contact form saved to the database, with validation and success message [T13]
-- [ ] 404 page, favicon, titles and meta descriptions
-- [ ] Responsive check at 360 px, tablet and desktop
+- [x] Site layout, navigation, footer, mobile menu (the header wraps onto extra rows on phones instead of a hamburger menu)
+- [x] Home page with hero, plot-size quick finder, featured items
+- [x] About page (story, pillars, process)
+- [x] Services page
+- [x] Portfolio grid with filters
+- [x] Portfolio detail pages
+- [x] Contact form saved to the database, with validation and success message [T13]
+- [x] 404 page, favicon, titles and meta descriptions
+- [x] Responsive check at 360 px, tablet and desktop
 
 **Exit check:** all public pages load from the database without errors.
 
@@ -190,6 +190,7 @@ Record each decision and date here as the project goes.
 | 2026-12-21 | Schema applied by pasting SQL in the Supabase editor; seed run by script with the service-role key | No database password needs to be shared |
 | 2026-12-22 | Cache Components and partial prefetching switched off in next.config.ts | Pages are per-user and session-driven, so static shells add Suspense plumbing for no gain |
 | 2026-12-22 | Non-admins opening /admin get a real 403 via forbidden() (experimental authInterrupts) | Matches the PRD wording and the T7 test |
+| 2026-12-22 | Portfolio projects get a project_type_id column (migration 0005) | Needed for the portfolio type filter |
 | 2026-12-22 | Permission checks live in src/lib/auth/dal.ts, with src/proxy.ts only as a first redirect | Next.js docs: do checks next to the data, not only in the proxy |
 
 ## Blockers
