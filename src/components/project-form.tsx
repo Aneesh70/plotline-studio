@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { saveProject } from "@/app/actions/projects";
+import { LocationButton } from "@/components/location-button";
 import type { SavedProject } from "@/lib/data/projects";
 
 const field = "h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -41,6 +42,7 @@ export function ProjectForm({ plots, types, editing }: { plots: Option[]; types:
         </select>
         <Err id="plot_size_id-error" m={e?.plot_size_id} />
       </div>
+      <LocationButton />
       <div>
         <label htmlFor="city" className="mb-1 block text-sm font-semibold">City</label>
         <input id="city" name="city" autoComplete="address-level2" defaultValue={v("city", editing?.city)} className={field} aria-describedby="city-error" aria-invalid={!!e?.city} />

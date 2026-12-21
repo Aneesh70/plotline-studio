@@ -6,7 +6,7 @@ import { rupees, sqft } from "@/lib/format";
 const KIND: Record<CatalogItem["kind"], string> = { plan: "House plan", package: "Package", consultation: "Consultation", bundle: "Bundle" };
 
 /** Card used on the home page and the catalogue. `suits` adds the "Suits your plot" tag. */
-export function ItemCard({ item, suits = false }: { item: CatalogItem; suits?: boolean }) {
+export function ItemCard({ item, suits = false, saving }: { item: CatalogItem; suits?: boolean; saving?: number }) {
   const meta = [item.bedrooms ? `${item.bedrooms} BHK` : null, sqft(item.area_sqft)].filter(Boolean).join(" · ");
   const soldOut = item.slots_available === 0;
   return (
@@ -29,7 +29,7 @@ export function ItemCard({ item, suits = false }: { item: CatalogItem; suits?: b
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{KIND[item.kind]}</p>
         <h3 className="font-heading text-xl font-semibold">{item.name}</h3>
         {meta && <p className="font-mono text-[13px] text-muted-foreground">{meta}</p>}
-        <p className="font-semibold">{rupees(item.price)}</p>
+        <p className="font-semibold">{rupees(item.price)}{saving ? <span className="ml-2 text-sm font-semibold text-tag-foreground">Save {rupees(saving)}</span> : null}</p>
       </div>
     </Link>
   );

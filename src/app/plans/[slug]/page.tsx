@@ -3,8 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { addToCart } from "@/app/actions/cart";
+import { RatingLine, ReviewsSection } from "@/components/reviews-section";
+import { SuitabilityChecker } from "@/components/suitability-checker";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { getCart } from "@/lib/data/cart";
+import { getReviewData, hasBooked } from "@/lib/data/reviews";
 import { getPlotSizes, getProjectTypes } from "@/lib/data/catalog";
 import { getFitSource } from "@/lib/data/fit-context";
 import { getBundleParts, getPlan } from "@/lib/data/plans";
@@ -34,6 +37,8 @@ export default async function PlanPage({ params, searchParams }: Props) {
   const partsTotal = parts.reduce((s, p) => s + Number(p.price), 0);
   const soldOut = item.slots_available === 0;
   const user = await getCurrentUser();
+  const reviewData = await getReviewData(item.id);
+  const booked = user ? await hasBooked(user.id, item.id) : false;
   const inCart = user ? (await getCart()).lines.some((l) => l.item.id === item.id) : false;
   const specs = [
     ["Built-up area", sqft(item.area_sqft)],
@@ -96,6 +101,8 @@ export default async function PlanPage({ params, searchParams }: Props) {
             )}
           </section>
 
+          {item.suits.plots.length > 0 && <SuitabilityChecker slug={item.slug} />}
+
           {parts.length > 0 && (
             <section aria-labelledby="parts-heading">
               <h2 id="parts-heading" className="mb-2 text-[13px] font-semibold">Included in this bundle</h2>
@@ -113,6 +120,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
             </section>
           )}
 
+          <RatingLine data={reviewData} />
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <p className="font-heading text-3xl font-semibold">{rupees(item.price)}</p>
             <p className={`text-[15px] ${soldOut ? "font-semibold text-destructive" : "text-muted-foreground"}`}>
@@ -131,6 +139,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
           )}
         </div>
       </div>
+      <ReviewsSection slug={item.slug} data={reviewData} user={user} booked={booked} />
     </div>
   );
 }

@@ -30,7 +30,7 @@ export default async function CheckoutPage() {
         <h1 className="mb-6 text-4xl font-semibold">Checkout</h1>
         {cart.blocked && (
           <p role="alert" className="mb-6 rounded-md border border-destructive p-3 font-semibold text-destructive">
-            An item in your cart is fully booked or no longer available. <Link href="/cart" className="underline">Go to your cart</Link> and remove it.
+            An item in your cart is fully booked or no longer available, or your site visit date has passed. <Link href="/cart" className="underline">Go to your cart</Link> and remove it.
           </p>
         )}
         <CheckoutForm
@@ -45,6 +45,7 @@ export default async function CheckoutPage() {
           {cart.lines.map((l) => (
             <li key={l.id} className="flex justify-between gap-3 py-2"><span>{l.item.name}</span><span className="font-semibold">{rupees(l.lineTotal)}</span></li>
           ))}
+          {cart.siteVisit && <li className="flex justify-between gap-3 py-2"><span>Site visit, {cart.siteVisit.date}</span><span className="font-semibold">{rupees(cart.siteVisit.fee)}</span></li>}
         </ul>
         <p className="mt-3 flex justify-between text-lg font-semibold"><span>Total</span><span>{rupees(cart.total)}</span></p>
         <p className="mt-2 text-sm text-muted-foreground">Final prices are confirmed by our server when you pay.</p>

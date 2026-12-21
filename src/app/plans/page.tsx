@@ -143,7 +143,7 @@ export default async function PlansPage({ searchParams }: { searchParams: Promis
             </div>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {shown.map((item) => <ItemCard key={item.id} item={item} suits={fits(item)} />)}
+              {shown.map((item) => <ItemCard key={item.id} item={item} suits={fits(item)} saving={item.saving} />)}
             </div>
           )}
         </div>

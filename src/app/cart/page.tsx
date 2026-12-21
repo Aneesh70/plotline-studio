@@ -4,7 +4,9 @@ import Link from "next/link";
 import { removeFromCart } from "@/app/actions/cart";
 import { requireUser } from "@/lib/auth/dal";
 import { getCart } from "@/lib/data/cart";
+import { SiteVisitForm } from "@/components/site-visit-form";
 import { rupees } from "@/lib/format";
+import { SITE_VISIT_FEE, visitBounds } from "@/lib/site-visit";
 
 export const metadata: Metadata = { title: "Your cart" };
 
@@ -43,10 +45,14 @@ export default async function CartPage() {
               </li>
             ))}
           </ul>
+          <SiteVisitForm current={cart.siteVisit?.date ?? null} fee={rupees(SITE_VISIT_FEE)} {...visitBounds()} expired={!!cart.siteVisit?.expired} />
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-2xl font-semibold">Total {rupees(cart.total)}</p>
+            <div>
+              {cart.siteVisit && <p className="text-[15px] text-muted-foreground">Includes site visit on {cart.siteVisit.date}: {rupees(cart.siteVisit.fee)}</p>}
+              <p className="text-2xl font-semibold">Total {rupees(cart.total)}</p>
+            </div>
             {cart.blocked ? (
-              <span className="text-sm text-muted-foreground">Remove the unavailable item to continue.</span>
+              <span className="text-sm text-muted-foreground">Fix the highlighted problem above to continue.</span>
             ) : (
               <Link href="/checkout" className="rounded-md bg-cta px-6 py-3 font-semibold text-cta-foreground hover:opacity-90">Go to checkout</Link>
             )}

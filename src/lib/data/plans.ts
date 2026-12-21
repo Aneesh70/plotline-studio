@@ -19,6 +19,8 @@ export type PlanItem = {
   slots_total: number;
   categories: { slug: string; label: string };
   suits: Suits;
+  /** For bundles: how much cheaper than buying the parts one by one. */
+  saving?: number;
 };
 
 type Row = Omit<PlanItem, "suits"> & {
@@ -60,7 +62,27 @@ export async function listPlans(f: PlanFilters): Promise<PlanItem[]> {
     default: q = q.order("created_at", { ascending: false }).order("name", { ascending: true });
   }
   const { data } = await q;
-  return ((data ?? []) as unknown as Row[]).map(toItem);
+  const items = ((data ?? []) as unknown as Row[]).map(toItem);
+  await addBundleSavings(supabase, items);
+  return items;
+}
+
+/** BUN-2. One extra query fills in the saving for every bundle in the list. */
+async function addBundleSavings(supabase: Awaited<ReturnType<typeof createClient>>, items: PlanItem[]) {
+  const bundles = items.filter((i) => i.kind === "bundle");
+  if (!bundles.length) return;
+  const { data } = await supabase
+    .from("bundle_items")
+    .select("bundle_id, items!bundle_items_item_id_fkey(price)")
+    .in("bundle_id", bundles.map((b) => b.id));
+  const sums = new Map<string, number>();
+  for (const r of (data ?? []) as unknown as { bundle_id: string; items: { price: number } | null }[]) {
+    sums.set(r.bundle_id, (sums.get(r.bundle_id) ?? 0) + Number(r.items?.price ?? 0));
+  }
+  for (const b of bundles) {
+    const saving = (sums.get(b.id) ?? 0) - Number(b.price);
+    if (saving > 0) b.saving = saving;
+  }
 }
 
 /** Put items that suit the project first, keeping the existing order inside each group. */
