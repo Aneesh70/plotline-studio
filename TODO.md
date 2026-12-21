@@ -33,7 +33,7 @@
 - [ ] Create Supabase project
 - [x] Add `.env.example`, and add `.env*` to `.gitignore`
 - [x] Create `logs/` folder
-- [ ] Create GitHub repository (public) and push the first commit
+- [x] Create GitHub repository (public) and push the first commit
 - [ ] Connect Vercel to the repository and confirm the first deploy
 - [ ] Add Supabase and Gemini keys to environment variables (local and Vercel)
 
