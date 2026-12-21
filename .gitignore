@@ -43,3 +43,6 @@ Thumbs.db
 desktop.ini
 .idea/
 .vscode/
+
+# local-only demo credentials
+seed-credentials.local.txt

@@ -7,7 +7,7 @@
 | **Document** | PRD-001 |
 | **Product** | Plotline Studio |
 | **Tagline** | Designed to fit your plot. |
-| **Version** | 1.2 |
+| **Version** | 1.3 |
 | **Date** | 2026-12-21 |
 | **Status** | Approved for build |
 | **Owner** | Product / Project lead |
@@ -19,6 +19,7 @@
 | 1.0 | 2026-12-21 | Initial draft |
 | 1.1 | 2026-12-21 | Added executive summary, success metrics, assumptions, glossary, requirement traceability; tightened wording |
 | 1.2 | 2026-12-21 | AI provider changed from Anthropic to Google Gemini |
+| 1.3 | 2026-12-21 | Bundles modelled as items of kind `bundle` plus `bundle_items` |
 
 ---
 
@@ -263,7 +264,7 @@ All tables have a UUID primary key plus `created_at` and `updated_at`.
 | `item_suits_plot` | item_id, plot_size_id |
 | `item_suits_type` | item_id, project_type_id |
 | `portfolio_projects` | slug, title, location, area_sqft, year, description, cover_image, gallery, before_image, after_image |
-| `bundles` / `bundle_items` | name, description, bundle_price, is_active / bundle_id, item_id |
+| `bundle_items` | bundle_id (an item with kind `bundle`), item_id. A bundle is an item, so it uses the same cart, checkout and slots |
 | `cart_items` | user_id, item_id, quantity, site_visit_date |
 | `orders` / `order_items` | user_id, total, status, payment_status / order_id, item_id, price_at_purchase, quantity, site_visit_date |
 | `reviews` | user_id, item_id, rating, body (unique per user and item) |

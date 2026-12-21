@@ -40,7 +40,7 @@
 **Exit check:** app runs locally and the deployed URL loads.
 
 ## Phase 1: Database and seed data
-- [ ] Create migrations for all tables in PRD Section 7
+- [x] Create migrations for all tables in PRD Section 7 (written, not yet applied)
 - [ ] Add constraints: rating 1 to 5, price at least 0, slots at least 0
 - [ ] Create `profiles` with a role column and a sign-up trigger
 - [ ] Write Row Level Security policies (own rows for clients, public read for catalogue, admin write)
@@ -186,6 +186,8 @@ Record each decision and date here as the project goes.
 |---|---|---|
 | 2026-12-21 | Stack: Next.js, TypeScript, Tailwind, Supabase, Vercel, Google Gemini API | Fastest path to a secure, relational, deployable product. Gemini chosen because the user has a Gemini key |
 | 2026-12-21 | Brand: Plotline Studio, "Designed to fit your plot." | Name reflects the plot-fit feature |
+| 2026-12-21 | Bundles are items of kind `bundle` with a `bundle_items` list | One cart and checkout path, and booking a bundle also uses one slot of each part |
+| 2026-12-21 | Schema applied by pasting SQL in the Supabase editor; seed run by script with the service-role key | No database password needs to be shared |
 
 ## Blockers
 | Date | Blocker | Owner | Status |
