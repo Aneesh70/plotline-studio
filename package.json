@@ -8,10 +8,13 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
-    "verify:db": "node --env-file=.env.local scripts/verify-db.mjs"
+    "verify:db": "node --env-file=.env.local scripts/verify-db.mjs",
+    "verify:auth": "node --env-file=.env.local scripts/verify-auth.mjs",
+    "e2e:auth": "node --env-file=.env.local scripts/e2e-auth.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -19,8 +22,10 @@
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "shadcn": "^4.24.1",
-    "tw-animate-css": "^1.5.0"
+    "tw-animate-css": "^1.5.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -29,6 +34,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "playwright": "^1.66.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

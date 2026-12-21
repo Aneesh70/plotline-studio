@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
+    <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-20 text-center">
       <p className="font-mono text-sm tracking-widest text-muted-foreground">
         30x40 &middot; 25x50 &middot; 20x30
       </p>
@@ -10,9 +10,9 @@ export default function Home() {
       <p className="max-w-md text-lg text-muted-foreground">
         Designed to fit your plot.
       </p>
-      <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
+      <Button className="bg-cta text-cta-foreground hover:bg-cta/90">
         Find plans for my plot
       </Button>
-    </main>
+    </div>
   );
 }

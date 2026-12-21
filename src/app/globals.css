@@ -14,6 +14,10 @@
   --color-ink: #1F2A27;
   --color-paper: #F6F2EA;
   --color-terracotta: #C4623A;
+  --color-cta: #B5552F;
+  --color-cta-foreground: #FFFFFF;
+  --color-tag: #F3DDD2;
+  --color-tag-foreground: #7A3317;
   --color-sage: #8DA399;
   --color-stone: #D9D2C5;
   --color-sidebar-ring: var(--sidebar-ring);

@@ -10,7 +10,7 @@
 |---|---|---|
 | 0 | Setup and planning | Done |
 | 1 | Database and seed data | Done (37 database checks pass) |
-| 2 | Authentication and roles | Not started |
+| 2 | Authentication and roles | Done (one Supabase setting for you to change: Confirm email) |
 | 3 | Public site | Not started |
 | 4 | Catalogue, profile and suitability | Not started |
 | 5 | Cart, checkout and bookings | Not started |
@@ -59,14 +59,14 @@
 **Exit check:** queries return 30+ items, 10+ plot sizes and types.
 
 ## Phase 2: Authentication and roles
-- [ ] Sign-up page [AUTH-1]
-- [ ] Login and logout [AUTH-1]
-- [ ] Session handling and a current-user helper
-- [ ] Sign-up always creates `client` [AUTH-2]
-- [ ] Redirect logged-out users to login and back afterwards [AUTH-3]
-- [ ] Admin guard on routes and server actions [AUTH-4]
-- [ ] Ownership checks on orders [AUTH-5]
-- [ ] Friendly error messages for wrong credentials and duplicate email
+- [x] Sign-up page [AUTH-1]
+- [x] Login and logout [AUTH-1]
+- [x] Session handling and a current-user helper
+- [x] Sign-up always creates `client` [AUTH-2]
+- [x] Redirect logged-out users to login and back afterwards [AUTH-3]
+- [x] Admin guard on routes and server actions [AUTH-4]
+- [x] Ownership checks on orders [AUTH-5]
+- [x] Friendly error messages for wrong credentials and duplicate email
 
 **Exit check:** T6, T7, T8 pass.
 
@@ -188,6 +188,9 @@ Record each decision and date here as the project goes.
 | 2026-12-21 | Brand: Plotline Studio, "Designed to fit your plot." | Name reflects the plot-fit feature |
 | 2026-12-21 | Bundles are items of kind `bundle` with a `bundle_items` list | One cart and checkout path, and booking a bundle also uses one slot of each part |
 | 2026-12-21 | Schema applied by pasting SQL in the Supabase editor; seed run by script with the service-role key | No database password needs to be shared |
+| 2026-12-22 | Cache Components and partial prefetching switched off in next.config.ts | Pages are per-user and session-driven, so static shells add Suspense plumbing for no gain |
+| 2026-12-22 | Non-admins opening /admin get a real 403 via forbidden() (experimental authInterrupts) | Matches the PRD wording and the T7 test |
+| 2026-12-22 | Permission checks live in src/lib/auth/dal.ts, with src/proxy.ts only as a first redirect | Next.js docs: do checks next to the data, not only in the proxy |
 
 ## Blockers
 | Date | Blocker | Owner | Status |
