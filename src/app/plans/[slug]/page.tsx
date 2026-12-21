@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { addToCart } from "@/app/actions/cart";
+import { getCurrentUser } from "@/lib/auth/dal";
+import { getCart } from "@/lib/data/cart";
 import { getPlotSizes, getProjectTypes } from "@/lib/data/catalog";
 import { getFitSource } from "@/lib/data/fit-context";
 import { getBundleParts, getPlan } from "@/lib/data/plans";
@@ -30,6 +33,8 @@ export default async function PlanPage({ params, searchParams }: Props) {
   const parts = item.kind === "bundle" ? await getBundleParts(item.id) : [];
   const partsTotal = parts.reduce((s, p) => s + Number(p.price), 0);
   const soldOut = item.slots_available === 0;
+  const user = await getCurrentUser();
+  const inCart = user ? (await getCart()).lines.some((l) => l.item.id === item.id) : false;
   const specs = [
     ["Built-up area", sqft(item.area_sqft)],
     ["Bedrooms", item.bedrooms ? `${item.bedrooms} BHK` : null],
@@ -114,7 +119,16 @@ export default async function PlanPage({ params, searchParams }: Props) {
               {soldOut ? "Fully booked" : `${item.slots_available} ${item.slots_available === 1 ? "slot" : "slots"} left`}
             </p>
           </div>
-          {/* Add to cart and Book arrive in Phase 5. */}
+          {soldOut ? (
+            <p className="rounded-md border border-border p-3 text-[15px]">This one is fully booked. <Link href="/contact" className="font-semibold underline">Ask us about the next opening</Link>.</p>
+          ) : inCart ? (
+            <Link href="/cart" className="inline-block w-fit rounded-md border border-foreground px-6 py-3 font-semibold hover:bg-foreground hover:text-background">In your cart. View cart</Link>
+          ) : (
+            <form action={addToCart}>
+              <input type="hidden" name="slug" value={item.slug} />
+              <button type="submit" className="rounded-md bg-cta px-6 py-3 font-semibold text-cta-foreground hover:opacity-90">{user ? "Add to cart" : "Log in to book"}</button>
+            </form>
+          )}
         </div>
       </div>
     </div>

@@ -9,8 +9,9 @@ export const metadata: Metadata = { title: "Order details" };
 
 const rupees = (n: number) => `Rs ${Number(n).toLocaleString("en-IN")}`;
 
-export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ placed?: string }> }) {
   const { id } = await params;
+  const placed = (await searchParams).placed === "1";
   const user = await requireUser(`/orders/${id}`);
   if (!z.uuid().safeParse(id).success) notFound();
 
@@ -27,6 +28,12 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-12">
+      {placed && (
+        <div role="status" className="mb-6 rounded-lg border border-border bg-card p-5">
+          <p className="font-heading text-2xl font-semibold">Thank you, {order.full_name.split(" ")[0]}. Your booking is confirmed.</p>
+          <p className="mt-1">Your reference is <span className="font-mono font-semibold">{order.ref}</span>. Keep it handy. We will call you on the number you gave to set up your first conversation.</p>
+        </div>
+      )}
       <Link href="/orders" className="text-sm text-muted-foreground underline">All orders</Link>
       <h1 className="mb-1 mt-3 text-4xl font-semibold">Order {order.ref}</h1>
       <p className="mb-8 text-sm capitalize text-muted-foreground">

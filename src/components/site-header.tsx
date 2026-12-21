@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/actions/auth";
 import { getCurrentUser } from "@/lib/auth/dal";
+import { getCartCount } from "@/lib/data/cart";
 
 const nav = [
   { href: "/plans", label: "Plans" },
@@ -12,6 +13,7 @@ const nav = [
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
+  const cartCount = user ? await getCartCount() : 0;
   return (
     <header className="border-b border-border">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4">
@@ -31,7 +33,7 @@ export async function SiteHeader() {
           {user ? (
             <>
               {user.role === "admin" && <Link href="/admin" className="hover:underline">Admin</Link>}
-              <Link href="/cart" className="hover:underline">Cart</Link>
+              <Link href="/cart" className="hover:underline">Cart{cartCount > 0 && <span className="ml-1 rounded-full bg-cta px-1.5 py-0.5 text-xs text-cta-foreground" aria-label={`${cartCount} in cart`}>{cartCount}</span>}</Link>
               <Link href="/orders" className="hover:underline">Orders</Link>
               <Link href="/profile" className="hover:underline">{user.fullName.split(" ")[0]}</Link>
               <form action={logout}>

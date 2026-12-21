@@ -99,18 +99,18 @@
 **Exit check:** AC-1, AC-2, T1, T2 pass. Verified 2026-12-22: `npm run verify:catalog` (25 pass) and `npm run e2e:catalog` (68 pass).
 
 ## Phase 5: Cart, checkout and bookings
-- [ ] Add to and remove from cart, stored in the database [CART-1, CART-2]
-- [ ] Cart page with server-computed totals [CART-3]
-- [ ] Checkout page with fake payment form and a failure test path [CHK-2]
-- [ ] Block empty-cart checkout [CHK-1, T5]
-- [ ] Create order and items, clear cart [CHK-3]
-- [ ] Decrement slots in the same transaction [CHK-4, T3]
-- [ ] Block booking when slots are 0, with "Fully booked" label [CHK-5, T9]
-- [ ] Confirmation page with order reference [CHK-7]
-- [ ] Order history list and detail pages [CHK-6]
-- [ ] Confirm no card data is stored or logged
+- [x] Add to and remove from cart, stored in the database [CART-1, CART-2]
+- [x] Cart page with server-computed totals [CART-3]
+- [x] Checkout page with fake payment form and a failure test path [CHK-2]
+- [x] Block empty-cart checkout [CHK-1, T5]
+- [x] Create order and items, clear cart [CHK-3]
+- [x] Decrement slots in the same transaction [CHK-4, T3]
+- [x] Block booking when slots are 0, with "Fully booked" label [CHK-5, T9]
+- [x] Confirmation page with order reference [CHK-7]
+- [x] Order history list and detail pages [CHK-6]
+- [x] Confirm no card data is stored or logged
 
-**Exit check:** AC-3, T3, T5, T9 pass.
+**Exit check:** AC-3, T3, T5, T9 pass. Verified 2026-12-22: `npm run e2e:checkout` (42 pass), `verify:db` (37 pass).
 
 ## Phase 6: Admin
 - [ ] Admin layout and navigation [ADM-1]
@@ -195,6 +195,10 @@ Record each decision and date here as the project goes.
 | 2026-12-22 | Project plot size is chosen from the 10 listed sizes only, no custom sizes | The "suits" lists are per listed size, so a custom size could never match |
 | 2026-12-22 | URL `?plot=&type=` overrides the saved active project when choosing what suits | Lets visitors try a plot without an account, and keeps links shareable |
 | 2026-12-22 | "Suits" is matched in TypeScript (`src/lib/suit.ts`) over embedded suits rows, rule = plot AND type | One tested function used by list and detail pages; 27 items is small |
+| 2026-12-22 | Fake payment runs before place_order(); the card ending 0002 is declined and creates no order | Gives CHK-2 a failure path; nothing is charged or reserved when payment fails |
+| 2026-12-22 | Card fields are validated on the server and discarded; never returned to the page, stored or logged | Security rule 6. The test scans the database and server log for the card number and CVV |
+| 2026-12-22 | Cart is one line per item, quantity 1; the site-visit date in the cart is added in Phase 7 | Keeps Phase 5 simple; place_order() already supports visit dates |
+| 2026-12-22 | loading.tsx only on /cart and /checkout, not at the app root or under /orders | A loading.tsx makes pages stream with status 200, which broke the real 404 and 403 codes |
 
 ## Blockers
 | Date | Blocker | Owner | Status |
