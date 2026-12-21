@@ -113,18 +113,18 @@
 **Exit check:** AC-3, T3, T5, T9 pass. Verified 2026-12-22: `npm run e2e:checkout` (42 pass), `verify:db` (37 pass).
 
 ## Phase 6: Admin
-- [ ] Admin layout and navigation [ADM-1]
-- [ ] Create and edit plans, packages and consultations with suits multi-select [ADM-2]
-- [ ] Archive or delete items safely
-- [ ] Create and edit portfolio projects [ADM-3]
-- [ ] Create and edit bundles [ADM-4]
-- [ ] Orders and bookings list with filters [ADM-5]
-- [ ] Contact messages list with read status [ADM-6]
-- [ ] Manage plot sizes and project types [ADM-7]
-- [ ] Image upload to storage [ADM-8]
-- [ ] Confirm every admin action rejects non-admin callers
+- [x] Admin layout and navigation [ADM-1]
+- [x] Create and edit plans, packages and consultations with suits multi-select [ADM-2]
+- [x] Archive or delete items safely
+- [x] Create and edit portfolio projects [ADM-3]
+- [x] Create and edit bundles [ADM-4]
+- [x] Orders and bookings list with filters [ADM-5]
+- [x] Contact messages list with read status [ADM-6]
+- [x] Manage plot sizes and project types [ADM-7]
+- [x] Image upload to storage [ADM-8]
+- [x] Confirm every admin action rejects non-admin callers
 
-**Exit check:** AC-4 and T4 pass.
+**Exit check:** AC-4 and T4 pass. Verified 2026-12-22: `npm run e2e:admin` (71 pass); all 12 admin actions start with requireAdmin(); earlier suites still pass.
 
 ## Phase 7: Extended features (Phase B)
 - [ ] "Use my location" fills city and pincode, with denied-permission fallback [PROF-3, T15]
@@ -199,6 +199,11 @@ Record each decision and date here as the project goes.
 | 2026-12-22 | Card fields are validated on the server and discarded; never returned to the page, stored or logged | Security rule 6. The test scans the database and server log for the card number and CVV |
 | 2026-12-22 | Cart is one line per item, quantity 1; the site-visit date in the cart is added in Phase 7 | Keeps Phase 5 simple; place_order() already supports visit dates |
 | 2026-12-22 | loading.tsx only on /cart and /checkout, not at the app root or under /orders | A loading.tsx makes pages stream with status 200, which broke the real 404 and 403 codes |
+| 2026-12-22 | Admin writes use the logged-in admin's own database session (RLS), not the service-role key | Two layers: requireAdmin() in every action, and is_admin() RLS in the database. The test replays real admin requests as a client and a visitor |
+| 2026-12-22 | Items that were ordered, or are bundle parts, cannot be deleted; admins archive them instead | order_items keeps history and the database refuses the delete |
+| 2026-12-22 | Plot sizes and project types in use cannot be deleted; renaming a type keeps its slug | Deleting would silently drop saved projects and Suits tags |
+| 2026-12-22 | Uploads accept PNG, JPG and WebP up to 2 MB, checked by file signature; server action body limit raised to 7 MB | SVG can carry scripts; the portfolio form can send three pictures |
+| 2026-12-22 | Booking status workflow (CHK-8) and dashboard charts (ADM-9) left out | Marked Could in the PRD; cancelling would also need slot release rules |
 
 ## Blockers
 | Date | Blocker | Owner | Status |

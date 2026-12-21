@@ -29,14 +29,14 @@ export function ProjectForm({ plots, types, editing }: { plots: Option[]; types:
       </div>
       <div>
         <label htmlFor="project_type_id" className="mb-1 block text-sm font-semibold">Project type</label>
-        <select id="project_type_id" name="project_type_id" defaultValue={v("project_type_id", editing?.project_type_id ?? types.find((t) => t.label === "Residential")?.id ?? "")} className={field} aria-describedby="project_type_id-error">
+        <select key={`t-${state?.values?.project_type_id ?? ""}`} id="project_type_id" name="project_type_id" defaultValue={v("project_type_id", editing?.project_type_id ?? types.find((t) => t.label === "Residential")?.id ?? "")} className={field} aria-describedby="project_type_id-error">
           {types.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
         </select>
         <Err id="project_type_id-error" m={e?.project_type_id} />
       </div>
       <div>
         <label htmlFor="plot_size_id" className="mb-1 block text-sm font-semibold">Plot size (feet)</label>
-        <select id="plot_size_id" name="plot_size_id" defaultValue={v("plot_size_id", editing?.plot_size_id ?? plots.find((p) => p.label === "30x40")?.id ?? "")} className={`${field} font-mono`} aria-describedby="plot_size_id-error">
+        <select key={`p-${state?.values?.plot_size_id ?? ""}`} id="plot_size_id" name="plot_size_id" defaultValue={v("plot_size_id", editing?.plot_size_id ?? plots.find((p) => p.label === "30x40")?.id ?? "")} className={`${field} font-mono`} aria-describedby="plot_size_id-error">
           {plots.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
         </select>
         <Err id="plot_size_id-error" m={e?.plot_size_id} />

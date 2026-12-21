@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { rupees } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Admin" };
 
 export default async function AdminHome() {
   const supabase = await createClient();
-  const count = async (table: string) =>
-    (await supabase.from(table).select("*", { count: "exact", head: true })).count ?? 0;
-  const [items, orders, messages] = await Promise.all([count("items"), count("orders"), count("contact_messages")]);
-  const stats = [["Catalogue items", items], ["Orders", orders], ["Contact messages", messages]] as const;
+  const count = async (table: string) => (await supabase.from(table).select("*", { count: "exact", head: true })).count ?? 0;
+  const [items, orders, messages, unread, revenue] = await Promise.all([
+    count("items"),
+    count("orders"),
+    count("contact_messages"),
+    supabase.from("contact_messages").select("id", { count: "exact", head: true }).eq("is_read", false).then((r) => r.count ?? 0),
+    supabase.from("orders").select("total").neq("status", "cancelled").then((r) => (r.data ?? []).reduce((s, o) => s + Number(o.total), 0)),
+  ]);
+  const stats = [
+    ["Catalogue items", String(items), "/admin/items"],
+    ["Orders", String(orders), "/admin/orders"],
+    ["Revenue", rupees(revenue), "/admin/orders"],
+    ["Unread messages", `${unread} of ${messages}`, "/admin/messages"],
+  ] as const;
 
   return (
     <>
       <h1 className="mb-6 text-4xl font-semibold">Admin</h1>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {stats.map(([label, n]) => (
-          <div key={label} className="rounded-lg border border-border bg-card p-5">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map(([label, n, href]) => (
+          <Link key={label} href={href} className="rounded-lg border border-border bg-card p-5 hover:border-foreground">
             <p className="text-sm text-muted-foreground">{label}</p>
-            <p className="font-mono text-3xl">{n}</p>
-          </div>
+            <p className="font-mono text-2xl">{n}</p>
+          </Link>
         ))}
       </div>
-      <p className="mt-6 text-muted-foreground">Adding and editing plans, packages and portfolio projects arrives in Phase 6.</p>
     </>
   );
 }

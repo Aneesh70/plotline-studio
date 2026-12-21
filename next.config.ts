@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // authInterrupts enables forbidden(), which gives a real 403 for non-admins.
   experimental: {
     authInterrupts: true,
+    // The portfolio form can carry three pictures of up to 2 MB each.
+    serverActions: { bodySizeLimit: "7mb" },
   },
   turbopack: {
     rules: {
