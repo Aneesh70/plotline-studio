@@ -30,7 +30,7 @@
 - [x] Scaffold Next.js (App Router) with TypeScript
 - [x] Add Tailwind CSS and shadcn/ui
 - [x] Set brand colours and fonts as theme variables
-- [ ] Create Supabase project
+- [x] Create Supabase project
 - [x] Add `.env.example`, and add `.env*` to `.gitignore`
 - [x] Create `logs/` folder
 - [x] Create GitHub repository (public) and push the first commit
