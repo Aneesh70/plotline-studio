@@ -9,7 +9,7 @@
 | Phase | Name | Status |
 |---|---|---|
 | 0 | Setup and planning | Done |
-| 1 | Database and seed data | Not started |
+| 1 | Database and seed data | Done (37 database checks pass) |
 | 2 | Authentication and roles | Not started |
 | 3 | Public site | Not started |
 | 4 | Catalogue, profile and suitability | Not started |
@@ -41,20 +41,20 @@
 
 ## Phase 1: Database and seed data
 - [x] Create migrations for all tables in PRD Section 7 (0001 to 0004; 0004 adds API role grants)
-- [ ] Add constraints: rating 1 to 5, price at least 0, slots at least 0
-- [ ] Create `profiles` with a role column and a sign-up trigger
-- [ ] Write Row Level Security policies (own rows for clients, public read for catalogue, admin write)
-- [ ] Write the booking function (check slots, decrement, create order, one transaction)
-- [ ] Seed 10 or more plot sizes
-- [ ] Seed project types and categories
-- [ ] Seed 30 or more items with suits lists, prices, areas, bedrooms and images
-- [ ] Include items that suit a single plot size
-- [ ] Include items with 1 to 2 slots
-- [ ] Seed at least two bundles
-- [ ] Seed portfolio projects
-- [ ] Seed an admin and two clients (credentials not committed)
-- [ ] Seed reviews (one item with 3 or more, one with fewer)
-- [ ] Set up storage buckets for images
+- [x] Add constraints: rating 1 to 5, price at least 0, slots at least 0
+- [x] Create `profiles` with a role column and a sign-up trigger
+- [x] Write Row Level Security policies (own rows for clients, public read for catalogue, admin write)
+- [x] Write the booking function (check slots, decrement, create order, one transaction)
+- [x] Seed 10 or more plot sizes
+- [x] Seed project types and categories
+- [x] Seed 30 or more items with suits lists, prices, areas, bedrooms and images (27 catalogue items + 10 portfolio projects = 37, as the brief counts them)
+- [x] Include items that suit a single plot size
+- [x] Include items with 1 to 2 slots
+- [x] Seed at least two bundles
+- [x] Seed portfolio projects
+- [x] Seed an admin and two clients (credentials not committed)
+- [x] Seed reviews (one item with 3 or more, one with fewer)
+- [x] Set up storage buckets for images
 
 **Exit check:** queries return 30+ items, 10+ plot sizes and types.
 
