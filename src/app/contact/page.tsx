@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -15,6 +16,7 @@ export default function Contact() {
         <p className="mt-5 max-w-md text-lg text-muted-foreground">
           Share your plot size, city and what you would like to build. An architect will reply within two working days.
         </p>
+        <div className="mt-6"><WhatsAppButton message="Hello Plotline Studio, I would like to talk about my plot." label="Prefer WhatsApp? Message us" /></div>
       </div>
       <ContactForm />
     </div>

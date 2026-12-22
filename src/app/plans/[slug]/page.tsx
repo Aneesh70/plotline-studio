@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { addToCart } from "@/app/actions/cart";
 import { RatingLine, ReviewsSection } from "@/components/reviews-section";
 import { SuitabilityChecker } from "@/components/suitability-checker";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { getCart } from "@/lib/data/cart";
 import { getReviewData, hasBooked } from "@/lib/data/reviews";
@@ -140,6 +141,11 @@ export default async function PlanPage({ params, searchParams }: Props) {
               <button type="submit" className="rounded-md bg-cta px-6 py-3 font-semibold text-cta-foreground hover:opacity-90">{user ? "Add to cart" : "Log in to book"}</button>
             </form>
           )}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <WhatsAppButton message={`Hello Plotline Studio, I am interested in "${item.name}" (${item.slug}). Could you tell me more?`} />
+            <a href={`/plans/${item.slug}/brochure`} className="text-[15px] font-semibold underline">Download brochure (PDF)</a>
+            <Link href={`/compare?i=${item.slug}`} className="text-[15px] font-semibold underline">Compare with other plans</Link>
+          </div>
         </div>
       </div>
       <ReviewsSection slug={item.slug} data={reviewData} user={user} booked={booked} />

@@ -141,15 +141,17 @@
 
 ## Phase 8: Own-idea features (Phase C)
 Pick at least three, in this order.
-- [ ] Cost-per-sq-ft estimator [X-1]
-- [ ] Before/after slider [X-2]
-- [ ] WhatsApp enquiry button [X-3]
-- [ ] PDF brochure [X-4]
-- [ ] Compare plans [X-5]
-- [ ] Match score and recommendations [SUIT-4]
+- [x] Cost-per-sq-ft estimator [X-1]
+- [x] Before/after slider [X-2] (built in Phase 3; keyboard and drag tested in e2e:public)
+- [x] WhatsApp enquiry button [X-3]
+- [x] PDF brochure [X-4]
+- [x] Compare plans [X-5]
+- [ ] Match score and recommendations [SUIT-4] (not built: item prices are design fees, so a budget fit would be meaningless)
 - [ ] AI project brief [X-6]
 - [ ] Floor-plan viewer [X-7]
 - [ ] Admin dashboard and booking status workflow [ADM-9, CHK-8]
+
+**Exit check:** at least three own-idea features work. Five are done and tested: estimator, slider, WhatsApp, PDF brochure, compare. Verified 2026-12-22: `npm run e2e:extras` (46 pass); earlier suites still pass. Not built, and not needed for the brief: SUIT-4, X-6, X-7, ADM-9, CHK-8.
 
 ## Phase 9: Security, QA and testing
 - [ ] Review all server actions for authorization checks
@@ -210,6 +212,11 @@ Record each decision and date here as the project goes.
 | 2026-12-22 | Invalid checker input gets its friendly prompt without using up the rate limit; valid questions are limited to 10 per 10 minutes per person or address | Typos should not lock people out; cost is limited |
 | 2026-12-22 | One site visit per order, kept on the first cart line; dates run from today to 90 days ahead in UTC, the same as the database | Matches place_order(), so the cart never shows a date the checkout would refuse |
 | 2026-12-22 | "Use my location" sends only rounded coordinates to OpenStreetMap Nominatim from the server, and only fills the form | Privacy: nothing about the person is sent, and the person can edit the result |
+| 2026-12-22 | Own-idea features chosen: estimator, before/after slider, WhatsApp button, PDF brochure, compare | Each is useful to a plot owner, needs no extra database tables, and can be tested on its own |
+| 2026-12-22 | Estimator rates live in one block in src/lib/estimate.ts (Rs 1,800 / 2,300 / 3,200 per sq ft; 70% coverage; range 90% to 115%) | "Configurable" without an admin screen; the page states the working and that it is a planning range, not a quote |
+| 2026-12-22 | The WhatsApp button reads WHATSAPP_NUMBER on the server and is hidden when it is not set | A made-up number could send visitors to a stranger. Set it in .env.local and in Vercel |
+| 2026-12-22 | Compare and the estimator are plain GET forms | No JavaScript needed, the address holds the choice, so results can be shared |
+| 2026-12-22 | Brochures are one-page PDFs made on the server with pdf-lib and standard fonts, for public items only | No extra service; non-Latin characters are swapped for safe ones so the file always builds |
 | 2026-12-22 | The review summary is written after the review is saved (Next `after()`), with a 60 s route limit | The live model took 2 to 25 s; saving a review now takes about 1.4 s and the page hides the old summary until the new one is ready |
 | 2026-12-22 | Review author names come from a view (migration 0006) that exposes first names only | Reviews are public but the profiles table must stay private |
 | 2026-12-22 | The review summary is written with the service-role client, only after a verified booker's review was saved, and is hidden whenever its review count is out of date | Clients cannot write summaries; a failed AI call then falls back to rating and reviews only |
