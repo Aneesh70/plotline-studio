@@ -36,10 +36,12 @@ export type Cart = {
 /** The signed-in user's cart. Prices always come from the items table, never from the browser (CART-3). */
 export const getCart = cache(async (): Promise<Cart> => {
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("cart_items")
     .select("id, quantity, site_visit_date, items(id, slug, name, kind, price, image_url, slots_available, is_active)")
     .order("created_at", { ascending: true });
+
+  if (error) throw new Error("Could not load your cart");
 
   const lines: CartLine[] = (data ?? [])
     .map((r) => {

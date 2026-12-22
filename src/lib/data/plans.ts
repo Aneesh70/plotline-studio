@@ -61,7 +61,8 @@ export async function listPlans(f: PlanFilters): Promise<PlanItem[]> {
     case "name": q = q.order("name", { ascending: true }); break;
     default: q = q.order("created_at", { ascending: false }).order("name", { ascending: true });
   }
-  const { data } = await q;
+  const { data, error } = await q;
+  if (error) throw new Error("Could not load plans");
   const items = ((data ?? []) as unknown as Row[]).map(toItem);
   await addBundleSavings(supabase, items);
   return items;
@@ -95,13 +96,15 @@ export function fitsFirst(items: PlanItem[], ctx: FitContext | null): PlanItem[]
 
 export async function getPlan(slug: string): Promise<PlanItem | null> {
   const supabase = await createClient();
-  const { data } = await supabase.from("items").select(COLUMNS).eq("slug", slug).eq("is_active", true).maybeSingle();
+  const { data, error } = await supabase.from("items").select(COLUMNS).eq("slug", slug).eq("is_active", true).maybeSingle();
+  if (error) throw new Error("Could not load this plan");
   return data ? toItem(data as unknown as Row) : null;
 }
 
 export async function getCategories() {
   const supabase = await createClient();
-  const { data } = await supabase.from("categories").select("slug, label").order("label");
+  const { data, error } = await supabase.from("categories").select("slug, label").order("label");
+  if (error) throw new Error("Could not load categories");
   return (data ?? []) as { slug: string; label: string }[];
 }
 

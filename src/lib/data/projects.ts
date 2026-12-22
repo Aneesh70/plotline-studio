@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/dal";
 import type { FitContext } from "@/lib/suit";
 
 export type SavedProject = {
@@ -19,11 +20,14 @@ export type SavedProject = {
 
 /** The signed-in user's saved projects, newest first. Row level security limits this to their own. */
 export const getMyProjects = cache(async (): Promise<SavedProject[]> => {
+  // Visitors have no projects, and the table is closed to them, so do not ask.
+  if (!(await getCurrentUser())) return [];
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("projects")
     .select("id, name, city, pincode, floors, budget, is_active, project_type_id, plot_size_id, project_types(slug, label), plot_sizes(label)")
     .order("created_at", { ascending: false });
+  if (error) throw new Error("Could not load your projects");
   return (data ?? []) as unknown as SavedProject[];
 });
 

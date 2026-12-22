@@ -17,12 +17,13 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
 
   const supabase = await createClient();
   // Checked twice on purpose: the user_id filter here, and row level security in the database.
-  const { data: order } = await supabase
+  const { data: order, error } = await supabase
     .from("orders")
     .select("id, ref, total, status, payment_status, created_at, full_name, city, order_items(id, item_name, price_at_purchase, quantity, site_visit_date, site_visit_fee)")
     .eq("id", id)
     .eq("user_id", user.id)
     .maybeSingle();
+  if (error) throw new Error("Could not load this order");
   // Another person's order looks exactly like one that does not exist.
   if (!order) notFound();
 

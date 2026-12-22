@@ -17,7 +17,7 @@
 | 6 | Admin | Not started |
 | 7 | Extended features (Phase B) | Not started |
 | 8 | Own-idea features (Phase C) | Not started |
-| 9 | Security, QA and testing | Nearly done (one box open, one Supabase setting for you) |
+| 9 | Security, QA and testing | Done (one Supabase setting for you to change: Confirm email) |
 | 10 | Deploy and submit | Not started |
 
 ---
@@ -161,12 +161,10 @@ Pick at least three, in this order.
 - [x] Add rate limits to AI and contact endpoints
 - [x] Run every test T1 to T15 and record Pass or Fail
 - [x] Fix failures or document them honestly
-- [ ] Check loading, empty and error states on every page
+- [x] Check loading, empty and error states on every page
 - [x] Accessibility pass (alt text, keyboard, contrast)
 - [x] Performance pass (image sizes, load time)
 - [x] Scan repository and logs for secrets
-
-**Still open in Phase 9:** "Check loading, empty and error states on every page" is not ticked. Suites cover many of them, but no one run has checked every page.
 
 **Test results (2026-12-22):**
 
@@ -184,6 +182,8 @@ Other runs: `audit` (all pass: every action checks the caller, no secrets in fil
 **One Fail:** `verify:auth` "Email confirmation is off" (36 of 37 pass). Supabase still has Confirm email on. It is a cloud setting for the owner to change (Authentication > Providers > Email). Sign-up works, but new users must confirm by email first.
 
 **Exit check:** test results recorded. No known security gaps in code; the Confirm email setting is open.
+
+**States sweep (2026-12-22):** every list has an empty state and every admin list an error message. Public and order pages used to show a failed database read as "no results" or a 404. They now throw to the "Something went wrong, Try again" page. Loading screens stay on /cart and /checkout only (see the decision on 2026-12-22).
 
 ## Phase 10: Deploy and submit
 - [ ] Set production environment variables
@@ -237,6 +237,7 @@ Record each decision and date here as the project goes.
 | 2026-12-22 | The review summary is written after the review is saved (Next `after()`), with a 60 s route limit | The live model took 2 to 25 s; saving a review now takes about 1.4 s and the page hides the old summary until the new one is ready |
 | 2026-12-22 | Review author names come from a view (migration 0006) that exposes first names only | Reviews are public but the profiles table must stay private |
 | 2026-12-22 | The review summary is written with the service-role client, only after a verified booker's review was saved, and is hidden whenever its review count is out of date | Clients cannot write summaries; a failed AI call then falls back to rating and reviews only |
+| 2026-12-22 | A failed database read on a public or order page shows the "Something went wrong" page, not an empty list or 404; visitors skip the projects query | An empty list would look like "no plans" when the database is down. The projects table is closed to visitors, so asking it would always fail |
 
 ## Blockers
 | Date | Blocker | Owner | Status |

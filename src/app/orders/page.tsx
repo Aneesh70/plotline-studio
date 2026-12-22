@@ -11,11 +11,13 @@ export default async function OrdersPage() {
   const user = await requireUser("/orders");
   const supabase = await createClient();
   // Row level security also limits this to the user's own orders.
-  const { data: orders } = await supabase
+  const { data: orders, error } = await supabase
     .from("orders")
     .select("id, ref, total, status, created_at, order_items(item_name)")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
+
+  if (error) throw new Error("Could not load your orders");
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-12">
