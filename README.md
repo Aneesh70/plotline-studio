@@ -5,7 +5,7 @@
 An architecture firm website and booking store. Clients save their project (type, city, plot size, floors, budget) and see the plans and packages that suit it. They can book a package with a fake payment, and an admin manages the catalogue and orders.
 
 ## Live URL
-- Site: *to be added after the production deploy*
+- Site: https://plotline-studio.vercel.app
 - Code: https://github.com/Aneesh70/plotline-studio
 
 The site runs on Supabase's free tier, which pauses when idle. Open it once before a demo to wake the database.
@@ -45,7 +45,7 @@ Booking runs in one database transaction that checks and decrements slots, so tw
 Left out on purpose: match score (SUIT-4), AI project brief, floor-plan viewer, admin dashboard charts and a booking status workflow. Reasons are in the decisions log in `TODO.md`.
 
 ## Test list
-Run on 2026-12-22 against a local production build (`npm run build`, then the scripts below) and the real Supabase project. They have not yet been repeated on the live URL.
+Run on 2026-12-22 against a local production build (`npm run build`, then the scripts below) and the real Supabase project. The main flows were then repeated on the live site with `npm run live:check` (27 checks, all Pass): public pages, login redirects, the plot filter, the AI checker with a real Gemini answer, a booking and order history, the admin pages and the 403 for a client opening `/admin`. Sign-up on the live site was not run, because of the Confirm email setting below.
 
 | # | Test | Result |
 |---|---|---|

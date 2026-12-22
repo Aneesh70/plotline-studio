@@ -18,7 +18,7 @@
 | 7 | Extended features (Phase B) | Not started |
 | 8 | Own-idea features (Phase C) | Not started |
 | 9 | Security, QA and testing | Done (one Supabase setting for you to change: Confirm email) |
-| 10 | Deploy and submit | Not started |
+| 10 | Deploy and submit | In progress (live site checked; logs, final variables and submission left) |
 
 ---
 
@@ -187,16 +187,18 @@ Other runs: `audit` (all pass: every action checks the caller, no secrets in fil
 
 ## Phase 10: Deploy and submit
 - [ ] Set production environment variables
-- [ ] Deploy and open the live URL in an incognito window
+- [x] Deploy and open the live URL in an incognito window (https://plotline-studio.vercel.app; checked in a fresh private browser context)
 - [ ] Run the full flow on the live site: sign up, save project, filter, book, view history
-- [ ] Confirm the admin flow on the live site
-- [ ] Confirm the database is awake (free tier)
+- [x] Confirm the admin flow on the live site
+- [x] Confirm the database is awake (free tier)
 - [ ] Export every Claude Code session to `logs/` with `/export`
 - [ ] Remove keys and passwords from logs
-- [ ] Write `README.md`: live URL, stack, database, additions beyond the minimum, 8 to 10 tests with Pass or Fail
+- [x] Write `README.md`: live URL, stack, database, additions beyond the minimum, 8 to 10 tests with Pass or Fail
 - [ ] Final check: `PRD.md`, `PLAN.md`, `CLAUDE.md`, `TODO.md`, `logs/` and `README.md` are in the repository
 - [ ] Push to the public GitHub repository
 - [ ] Submit the live URL and the GitHub URL
+
+**Open in Phase 10:** production variables (GEMINI_API_KEY is set; WHATSAPP_NUMBER and NEXT_PUBLIC_SITE_URL are not yet), the live sign-up step (blocked by Confirm email), `logs/` exports and secret clean-up, the final repository check, and submission. Live run: `npm run live:check` (27 pass, 2026-12-22).
 
 ## Decisions log
 Record each decision and date here as the project goes.
