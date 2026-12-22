@@ -6,7 +6,7 @@ import "server-only";
  * bad status, malformed or rejected output) returns null so callers can fall back (AI rules).
  */
 const BASE = process.env.GEMINI_API_BASE || "https://generativelanguage.googleapis.com";
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 
 type GeminiSchema = { type: string; properties?: Record<string, unknown>; items?: unknown; required?: string[] };
 
@@ -36,7 +36,6 @@ export async function geminiJson<T>(opts: {
           maxOutputTokens: 400,
           responseMimeType: "application/json",
           responseSchema: opts.schema,
-          thinkingConfig: { thinkingBudget: 0 },
         },
       }),
       signal: AbortSignal.timeout(opts.timeoutMs ?? 8000),

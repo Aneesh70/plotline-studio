@@ -16,7 +16,9 @@
     "e2e:catalog": "node --env-file=.env.local scripts/e2e-catalog.mjs",
     "e2e:checkout": "node --env-file=.env.local scripts/e2e-checkout.mjs",
     "e2e:admin": "node --env-file=.env.local scripts/e2e-admin.mjs",
-    "e2e:extended": "node --env-file=.env.local scripts/e2e-extended.mjs"
+    "e2e:extended": "node --env-file=.env.local scripts/e2e-extended.mjs",
+    "e2e:reviews": "node --env-file=.env.local scripts/e2e-reviews.mjs",
+    "smoke:ai": "node --env-file=.env.local scripts/smoke-live-ai.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

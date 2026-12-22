@@ -128,16 +128,16 @@
 
 ## Phase 7: Extended features (Phase B)
 - [x] "Use my location" fills city and pincode, with denied-permission fallback [PROF-3, T15]
-- [ ] AI suitability checker: parser, server route, label, rate limit [AI-1 to AI-6, T12] (built and passing against a stand-in model; tick after a live Gemini check)
+- [x] AI suitability checker: parser, server route, label, rate limit [AI-1 to AI-6, T12]
 - [x] Site visit add-on at Rs 999 with date picker [VISIT-1 to VISIT-3, T14]
 - [x] Bundles shown in catalogue with savings, and booking reduces slots [BUN-1 to BUN-3]
-- [ ] Reviews: booked-only, one per item, 1 to 5 [REV-1, REV-5, T10, T11]
-- [ ] Average rating and count on item pages [REV-2]
-- [ ] "Clients say" AI summary with tags and label [REV-3, REV-4]
-- [ ] Regenerate the summary when a new review is added
-- [ ] Fallback when the AI call fails
+- [x] Reviews: booked-only, one per item, 1 to 5 [REV-1, REV-5, T10, T11]
+- [x] Average rating and count on item pages [REV-2]
+- [x] "Clients say" AI summary with tags and label [REV-3, REV-4]
+- [x] Regenerate the summary when a new review is added
+- [x] Fallback when the AI call fails
 
-**Exit check:** AC-5 to AC-8 pass.
+**Exit check:** AC-5 to AC-8 pass. Verified 2026-12-22: `e2e:extended` (49), `e2e:reviews` (37), live `smoke:ai` (8, real Gemini), plus `e2e:auth` and `e2e:admin` for AC-5 and AC-6.
 
 ## Phase 8: Own-idea features (Phase C)
 Pick at least three, in this order.
@@ -204,12 +204,13 @@ Record each decision and date here as the project goes.
 | 2026-12-22 | Plot sizes and project types in use cannot be deleted; renaming a type keeps its slug | Deleting would silently drop saved projects and Suits tags |
 | 2026-12-22 | Uploads accept PNG, JPG and WebP up to 2 MB, checked by file signature; server action body limit raised to 7 MB | SVG can carry scripts; the portfolio form can send three pictures |
 | 2026-12-22 | Booking status workflow (CHK-8) and dashboard charts (ADM-9) left out | Marked Could in the PRD; cancelling would also need slot release rules |
-| 2026-12-22 | Gemini is called by plain HTTPS from src/lib/gemini.ts with the key in a header; model gemini-2.5-flash, overridable with GEMINI_MODEL | No SDK needed; one place to guard the key and fall back on any failure |
+| 2026-12-22 | Gemini is called by plain HTTPS from src/lib/gemini.ts with the key in a header; model gemini-3.1-flash-lite (about 2 s; gemini-2.5-flash is closed to new keys and gemini-flash-latest took 110 s), overridable with GEMINI_MODEL | No SDK needed; one place to guard the key and fall back on any failure |
 | 2026-12-22 | The suitability checker never shows the model the visitor's words; code parses the plot size, decides yes or no, and the model's one-line reason is dropped if it names a size it was not given | Stops prompt injection and invented plot sizes (AI-2, AI-3). Without the AI the answer is still given, with a plain reason and no "AI answer" label |
 | 2026-12-22 | A plot turned round (40x30) counts as the same plot as 30x40; plot sizes under 10 ft or over 500 ft are treated as typos | Plots are listed smaller side first |
 | 2026-12-22 | Invalid checker input gets its friendly prompt without using up the rate limit; valid questions are limited to 10 per 10 minutes per person or address | Typos should not lock people out; cost is limited |
 | 2026-12-22 | One site visit per order, kept on the first cart line; dates run from today to 90 days ahead in UTC, the same as the database | Matches place_order(), so the cart never shows a date the checkout would refuse |
 | 2026-12-22 | "Use my location" sends only rounded coordinates to OpenStreetMap Nominatim from the server, and only fills the form | Privacy: nothing about the person is sent, and the person can edit the result |
+| 2026-12-22 | The review summary is written after the review is saved (Next `after()`), with a 60 s route limit | The live model took 2 to 25 s; saving a review now takes about 1.4 s and the page hides the old summary until the new one is ready |
 | 2026-12-22 | Review author names come from a view (migration 0006) that exposes first names only | Reviews are public but the profiles table must stay private |
 | 2026-12-22 | The review summary is written with the service-role client, only after a verified booker's review was saved, and is hidden whenever its review count is out of date | Clients cannot write summaries; a failed AI call then falls back to rating and reviews only |
 

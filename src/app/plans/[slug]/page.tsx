@@ -15,6 +15,9 @@ import { rupees, sqft } from "@/lib/format";
 import { parsePlanFilters } from "@/lib/plan-params";
 import { suitsProject } from "@/lib/suit";
 
+// Saving a review writes the AI summary after the response; give that room to finish.
+export const maxDuration = 60;
+
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

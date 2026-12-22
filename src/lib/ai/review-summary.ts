@@ -38,6 +38,6 @@ export async function summariseReviews(itemName: string, reviews: { rating: numb
       required: ["summary", "tags"],
     },
     validate: validateSummary,
-    timeoutMs: 10000,
+    timeoutMs: 30000, // runs after the response, so nobody is waiting on it
   });
 }

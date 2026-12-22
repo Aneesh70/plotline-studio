@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import * as z from "zod";
 import { MIN_REVIEWS_FOR_SUMMARY, summariseReviews } from "@/lib/ai/review-summary";
 import { requireUser } from "@/lib/auth/dal";
@@ -43,7 +44,9 @@ export async function saveReview(_prev: ReviewState, formData: FormData): Promis
   // Row level security rejects a non-booker here even if the check above were skipped.
   if (error) return { message: "We could not save your review. Please try again.", values };
 
-  await refreshSummary(item.id, item.name);
+  // The AI summary can take many seconds, so it is written after the response. Until it is ready the page
+  // hides any out-of-date summary and shows the rating and reviews (the fallback).
+  after(() => refreshSummary(item.id, item.name));
   revalidatePath(`/plans/${slug}`);
   return { ok: true, values };
 }

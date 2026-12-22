@@ -28,7 +28,7 @@ export function ReviewForm({ slug, existing }: { slug: string; existing?: { rati
         className="w-full rounded-md border border-border bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring" />
       {e?.body && <p id="review-body-error" role="alert" className="mt-1 text-sm text-destructive">{e.body.join(" ")}</p>}
       {state?.message && <p role="alert" className="mt-2 text-sm font-semibold text-destructive">{state.message}</p>}
-      {state?.ok && <p role="status" className="mt-2 text-sm font-semibold">Thank you. Your review is saved.</p>}
+      {state?.ok && <p role="status" className="mt-2 text-sm font-semibold">Thank you. Your review is saved. The &ldquo;Clients say&rdquo; summary may take a moment to refresh.</p>}
       <button type="submit" disabled={pending} className="mt-3 h-11 rounded-md bg-primary px-6 font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-60">
         {pending ? "Saving..." : existing ? "Update review" : "Post review"}
       </button>

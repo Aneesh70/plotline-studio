@@ -45,13 +45,15 @@ export async function checkSuitability(item: { name: string; plots: string[] }, 
   const reason = await geminiJson<string>({
     system:
       "You write one short, plain sentence for an architecture firm's website. You are given a verified decision. " +
-      "Explain it in one sentence of at most 25 words. Never change the decision. Use only the plot sizes provided. " +
-      "Do not mention any other plot size, price or fact.",
+      "State only whether the client's plot size is on the list of sizes the plan is drawn for. Say the client's size and the listed sizes. " +
+      "At most 25 words. Never change the decision. Use only the plot sizes provided. " +
+      "Do not explain why, do not mention minimums, requirements, dimensions, prices or any other fact.",
     prompt:
       `Plan: ${item.name}\nPlot sizes this plan is drawn for: ${suits.join(", ") || "none"}\n` +
       `Client's plot: ${plot.label} feet\nVerified decision: ${answer === "yes" ? "it suits this plot" : "it does not suit this plot"}\n` +
       `Write the one-sentence reason.`,
     schema: { type: "OBJECT", properties: { reason: { type: "STRING" } }, required: ["reason"] },
+    timeoutMs: 12000,
     validate: (raw) => {
       const r = (raw as { reason?: unknown })?.reason;
       if (typeof r !== "string") return null;
