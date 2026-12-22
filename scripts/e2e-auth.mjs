@@ -38,6 +38,11 @@ try {
   // Logged-out visitor is sent to login, and brought back after logging in --------
   await page.goto(BASE + "/cart");
   check("Visitor opening /cart lands on the login page", page.url().includes("/login?next=%2Fcart"), page.url());
+  for (const p of ["/checkout", "/orders"]) {
+    await page.goto(BASE + p);
+    check(`Visitor opening ${p} lands on the login page (T6)`, page.url().includes("/login?next=" + encodeURIComponent(p)), page.url());
+  }
+  await page.goto(BASE + "/cart");
   await shot("login");
 
   // Wrong password ---------------------------------------------------------------

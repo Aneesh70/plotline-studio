@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import { setMessageRead } from "@/app/actions/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -5,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = { title: "Admin: messages" };
 
 export default async function AdminMessages() {
+  await requireAdmin();   // every admin page checks for itself; the layout alone is not enough
   const supabase = await createClient();
   const { data, error } = await supabase.from("contact_messages").select("id, name, email, phone, message, is_read, created_at").order("created_at", { ascending: false }).limit(200);
 

@@ -19,7 +19,9 @@
     "e2e:extended": "node --env-file=.env.local scripts/e2e-extended.mjs",
     "e2e:reviews": "node --env-file=.env.local scripts/e2e-reviews.mjs",
     "smoke:ai": "node --env-file=.env.local scripts/smoke-live-ai.mjs",
-    "e2e:extras": "node --env-file=.env.local scripts/e2e-extras.mjs"
+    "e2e:extras": "node --env-file=.env.local scripts/e2e-extras.mjs",
+    "audit": "node scripts/audit.mjs",
+    "e2e:quality": "node --env-file=.env.local scripts/e2e-quality.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -38,6 +40,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

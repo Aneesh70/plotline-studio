@@ -94,7 +94,7 @@ try {
     const r = await m.goto(BASE + p);
     if (r.status() !== 403) { allForbidden = false; console.log("   not 403:", p, r.status()); }
   }
-  check("A client gets a 403 on every admin page (T4)", allForbidden);
+  check("A client gets a 403 on every admin page (T7)", allForbidden);
   check("The client sees no admin link in the header", (await m.locator("header a:has-text('Admin')").count()) === 0);
 
   const a = await newPage();
@@ -157,7 +157,7 @@ try {
   check("The admin sees the new item in the list", (await rowOf(a, "ZZ Test Plan").count()) === 1);
 
   await v.goto(BASE + "/plans/zz-test-plan");
-  check("A visitor can open the new item on the public site", (await body(v)).includes("ZZ Test Plan") && (await body(v)).includes("Rs 12,345"));
+  check("An admin-added plan appears on the public site (T4)", (await body(v)).includes("ZZ Test Plan") && (await body(v)).includes("Rs 12,345"));
   await v.goto(BASE + "/plans?q=ZZ+Test");
   check("...and finds it by search", (await body(v)).includes("ZZ Test Plan"));
 

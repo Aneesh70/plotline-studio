@@ -17,7 +17,7 @@
 | 6 | Admin | Not started |
 | 7 | Extended features (Phase B) | Not started |
 | 8 | Own-idea features (Phase C) | Not started |
-| 9 | Security, QA and testing | Not started |
+| 9 | Security, QA and testing | Nearly done (one box open, one Supabase setting for you) |
 | 10 | Deploy and submit | Not started |
 
 ---
@@ -154,19 +154,36 @@ Pick at least three, in this order.
 **Exit check:** at least three own-idea features work. Five are done and tested: estimator, slider, WhatsApp, PDF brochure, compare. Verified 2026-12-22: `npm run e2e:extras` (46 pass); earlier suites still pass. Not built, and not needed for the brief: SUIT-4, X-6, X-7, ADM-9, CHK-8.
 
 ## Phase 9: Security, QA and testing
-- [ ] Review all server actions for authorization checks
-- [ ] Review RLS with two client accounts and one admin
-- [ ] Confirm prices and totals are never trusted from the client
-- [ ] Confirm keys are server-only
-- [ ] Add rate limits to AI and contact endpoints
-- [ ] Run every test T1 to T15 and record Pass or Fail
-- [ ] Fix failures or document them honestly
+- [x] Review all server actions for authorization checks
+- [x] Review RLS with two client accounts and one admin
+- [x] Confirm prices and totals are never trusted from the client
+- [x] Confirm keys are server-only
+- [x] Add rate limits to AI and contact endpoints
+- [x] Run every test T1 to T15 and record Pass or Fail
+- [x] Fix failures or document them honestly
 - [ ] Check loading, empty and error states on every page
-- [ ] Accessibility pass (alt text, keyboard, contrast)
-- [ ] Performance pass (image sizes, load time)
-- [ ] Scan repository and logs for secrets
+- [x] Accessibility pass (alt text, keyboard, contrast)
+- [x] Performance pass (image sizes, load time)
+- [x] Scan repository and logs for secrets
 
-**Exit check:** test results recorded, no known security gaps.
+**Still open in Phase 9:** "Check loading, empty and error states on every page" is not ticked. Suites cover many of them, but no one run has checked every page.
+
+**Test results (2026-12-22):**
+
+| Test | Result | Covered by |
+|---|---|---|
+| T1, T2 | Pass | e2e:catalog (68) |
+| T3, T5, T9 | Pass | e2e:checkout (42), verify:db (37) |
+| T4 | Pass | e2e:admin (71) |
+| T6, T7, T8 | Pass | e2e:auth (18), e2e:checkout, e2e:quality |
+| T10, T11 | Pass | e2e:reviews (37), verify:db |
+| T12, T14, T15 | Pass | e2e:extended (49) |
+| T13 | Pass | e2e:public (43) |
+
+Other runs: `audit` (all pass: every action checks the caller, no secrets in files, history, logs or browser bundle), `e2e:quality` (axe WCAG A/AA on all pages, keyboard, 360 px, speed, page weight: all pass), `e2e:extras` (46).
+**One Fail:** `verify:auth` "Email confirmation is off" (36 of 37 pass). Supabase still has Confirm email on. It is a cloud setting for the owner to change (Authentication > Providers > Email). Sign-up works, but new users must confirm by email first.
+
+**Exit check:** test results recorded. No known security gaps in code; the Confirm email setting is open.
 
 ## Phase 10: Deploy and submit
 - [ ] Set production environment variables

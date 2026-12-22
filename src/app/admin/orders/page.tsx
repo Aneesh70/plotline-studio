@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { rupees } from "@/lib/format";
@@ -9,6 +10,7 @@ const STATUSES = ["pending", "confirmed", "completed", "cancelled"] as const;
 const field = "h-10 rounded-md border border-border bg-background px-3 text-base";
 
 export default async function AdminOrders({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  await requireAdmin();   // every admin page checks for itself; the layout alone is not enough
   const sp = await searchParams;
   const one = (k: string) => { const v = sp[k]; return (Array.isArray(v) ? v[0] : v) ?? ""; };
   const status = STATUSES.find((s) => s === one("status")) ?? "";

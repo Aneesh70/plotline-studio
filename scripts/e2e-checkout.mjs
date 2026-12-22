@@ -208,7 +208,7 @@ try {
   const m = await newPage();
   await login(m, "plotline-meera@example.com");
   const other = await m.goto(`${BASE}/orders/${mine[0].id}`);
-  check("Another client cannot open this order (404)", other.status() === 404);
+  check("Another client cannot open this order (404) (T8)", other.status() === 404);
   await m.goto(BASE + "/orders");
   check("...and does not see it in their history", !(await m.textContent("body")).includes(mine[0].ref));
 

@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import * as z from "zod";
@@ -7,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = { title: "Admin: edit project" };
 
 export default async function EditPortfolio({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdmin();   // every admin page checks for itself; the layout alone is not enough
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const supabase = await createClient();

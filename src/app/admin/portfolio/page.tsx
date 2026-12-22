@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { deletePortfolio, setPortfolioActive } from "@/app/actions/admin";
@@ -8,6 +9,7 @@ export const metadata: Metadata = { title: "Admin: portfolio" };
 const btn = "rounded-md border border-border px-3 py-1.5 text-sm font-semibold hover:border-foreground";
 
 export default async function AdminPortfolio({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
+  await requireAdmin();   // every admin page checks for itself; the layout alone is not enough
   const sp = await searchParams;
   const supabase = await createClient();
   const { data, error } = await supabase.from("portfolio_projects").select("id, title, location, year, is_active").order("created_at", { ascending: false });

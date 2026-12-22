@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { rupees } from "@/lib/format";
@@ -6,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = { title: "Admin" };
 
 export default async function AdminHome() {
+  await requireAdmin();   // every admin page checks for itself; the layout alone is not enough
   const supabase = await createClient();
   const count = async (table: string) => (await supabase.from(table).select("*", { count: "exact", head: true })).count ?? 0;
   const [items, orders, messages, unread, revenue] = await Promise.all([

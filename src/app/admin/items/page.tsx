@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { deleteItem, setItemActive } from "@/app/actions/admin";
@@ -10,6 +11,7 @@ export const metadata: Metadata = { title: "Admin: plans and packages" };
 const btn = "rounded-md border border-border px-3 py-1.5 text-sm font-semibold hover:border-foreground";
 
 export default async function AdminItems({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string }> }) {
+  await requireAdmin();   // every admin page checks for itself; the layout alone is not enough
   const sp = await searchParams;
   const supabase = await createClient();
   const { data: items, error } = await supabase

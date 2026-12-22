@@ -1,3 +1,4 @@
+import { requireAdmin } from "@/lib/auth/dal";
 import type { Metadata } from "next";
 import { addPlotSize, addProjectType, deletePlotSize, deleteProjectType, renameProjectType } from "@/app/actions/admin";
 import { ConfirmButton } from "@/components/admin/confirm-button";
@@ -8,6 +9,7 @@ const field = "h-10 rounded-md border border-border bg-background px-3 text-base
 const btn = "rounded-md border border-border px-3 py-1.5 text-sm font-semibold hover:border-foreground";
 
 export default async function AdminLists({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
+  await requireAdmin();   // every admin page checks for itself; the layout alone is not enough
   const sp = await searchParams;
   const supabase = await createClient();
   const [plots, types] = await Promise.all([

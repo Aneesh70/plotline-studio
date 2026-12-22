@@ -97,10 +97,12 @@ try {
   await svc.from("contact_messages").delete().eq("email", TEST_EMAIL);
   await page.goto(BASE + "/contact");
   await shot("contact");
+  const msgsBefore = (await svc.from("contact_messages").select("id", { count: "exact", head: true })).count;
   await page.click("button[type=submit]");
   await page.locator("#name-error").waitFor();
-  check("Empty contact form shows errors and saves nothing",
-    (await count("#name-error")) === 1 && (await count("#email-error")) === 1 && (await count("#message-error")) === 1);
+  const msgsAfter = (await svc.from("contact_messages").select("id", { count: "exact", head: true })).count;
+  check("Empty contact form shows errors and saves nothing (T13)",
+    (await count("#name-error")) === 1 && (await count("#email-error")) === 1 && (await count("#message-error")) === 1 && msgsAfter === msgsBefore, `${msgsBefore} -> ${msgsAfter}`);
 
   await page.fill("#name", "E2E Tester");
   await page.fill("#email", "not-an-email");
