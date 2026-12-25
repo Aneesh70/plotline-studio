@@ -187,7 +187,7 @@ Other runs: `audit` (all pass: every action checks the caller, no secrets in fil
 
 ## Phase 10: Deploy and submit
 - [ ] Set production environment variables
-- [x] Deploy and open the live URL in an incognito window (https://plotline-studio.vercel.app; checked in a fresh private browser context)
+- [x] Deploy and open the live URL in an incognito window (https://space-designers.vercel.app; checked in a fresh private browser context)
 - [ ] Run the full flow on the live site: sign up, save project, filter, book, view history
 - [x] Confirm the admin flow on the live site
 - [x] Confirm the database is awake (free tier)

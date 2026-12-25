@@ -1,11 +1,11 @@
 // Phase 10 live check. Runs the main flows against the deployed site, then removes its own order and
-// restores the slot count. Run:  npm run live:check            (default https://plotline-studio.vercel.app)
+// restores the slot count. Run:  npm run live:check            (default https://space-designers.vercel.app)
 //                                LIVE_URL=https://... npm run live:check
 import { chromium } from "playwright";
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "node:fs";
 
-const BASE = (process.env.LIVE_URL ?? "https://plotline-studio.vercel.app").replace(/\/$/, "");
+const BASE = (process.env.LIVE_URL ?? "https://space-designers.vercel.app").replace(/\/$/, "");
 const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const creds = Object.fromEntries(readFileSync("seed-credentials.local.txt", "utf8").split("\n").slice(1).filter(Boolean).map((l) => { const [, e, p] = l.split("\t"); return [e, p]; }));
 let fails = 0;

@@ -5,7 +5,7 @@
 An architecture firm website and booking store. Clients save their project (type, city, plot size, floors, budget) and see the plans and packages that suit it. They can book a package with a fake payment, and an admin manages the catalogue and orders.
 
 ## Live URL
-- Site: https://plotline-studio.vercel.app
+- Site: https://space-designers.vercel.app
 - Code: https://github.com/Aneesh70/plotline-studio
 
 The site runs on Supabase's free tier, which pauses when idle. Open it once before a demo to wake the database.

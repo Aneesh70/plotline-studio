@@ -86,8 +86,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   }
 
   page.drawLine({ start: { x: M, y: 90 }, end: { x: M + W, y: 90 }, thickness: 0.6, color: MUTED });
-  page.drawText("Prices are in Indian rupees. Availability and prices may change. Book at plotline-studio.vercel.app", { x: M, y: 70, size: 9, font: sans, color: MUTED });
-  page.drawText(safe(`plotline-studio.vercel.app/plans/${item.slug}`), { x: M, y: 56, size: 9, font: sans, color: MUTED });
+  page.drawText("Prices are in Indian rupees. Availability and prices may change. Book at space-designers.vercel.app", { x: M, y: 70, size: 9, font: sans, color: MUTED });
+  page.drawText(safe(`space-designers.vercel.app/plans/${item.slug}`), { x: M, y: 56, size: 9, font: sans, color: MUTED });
 
   const bytes = await pdf.save();
   return new Response(Buffer.from(bytes), {
