@@ -1,4 +1,4 @@
-// Seeds the Plotline Studio database and generates placeholder illustrations.
+// Seeds the Space Designers database and generates placeholder illustrations.
 //
 // Run:  npm run seed
 // Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local.
@@ -149,7 +149,7 @@ for (const u of demoUsers) {
   });
   if (error) { console.error(`FAILED: create ${u.email}: ${error.message}`); process.exit(1); }
   userId[u.key] = data.user.id;
-  if (!existsSync(credFile)) writeFileSync(credFile, "Plotline Studio demo accounts. Local only, never commit.\n");
+  if (!existsSync(credFile)) writeFileSync(credFile, "Space Designers demo accounts. Local only, never commit.\n");
   appendFileSync(credFile, `${u.role}\t${u.email}\t${password}\n`);
 }
 for (const u of demoUsers) {

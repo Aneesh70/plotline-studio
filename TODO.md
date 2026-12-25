@@ -1,4 +1,4 @@
-# Plotline Studio: Execution Checklist (TODO)
+# Space Designers: Execution Checklist (TODO)
 
 **Related:** `PRD.md` (requirements), `PLAN.md` (build plan), `CLAUDE.md` (rules)
 **Rule:** finish and verify each phase before starting the next. IDs in brackets refer to the PRD.
@@ -206,7 +206,7 @@ Record each decision and date here as the project goes.
 | Date | Decision | Reason |
 |---|---|---|
 | 2026-12-21 | Stack: Next.js, TypeScript, Tailwind, Supabase, Vercel, Google Gemini API | Fastest path to a secure, relational, deployable product. Gemini chosen because the user has a Gemini key |
-| 2026-12-21 | Brand: Plotline Studio, "Designed to fit your plot." | Name reflects the plot-fit feature |
+| 2026-12-21 | Brand: Space Designers, "Designed to fit your plot." | Name reflects the plot-fit feature |
 | 2026-12-21 | Bundles are items of kind `bundle` with a `bundle_items` list | One cart and checkout path, and booking a bundle also uses one slot of each part |
 | 2026-12-21 | Schema applied by pasting SQL in the Supabase editor; seed run by script with the service-role key | No database password needs to be shared |
 | 2026-12-22 | Cache Components and partial prefetching switched off in next.config.ts | Pages are per-user and session-driven, so static shells add Suspense plumbing for no gain |

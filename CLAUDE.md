@@ -1,9 +1,9 @@
-# CLAUDE.md: Plotline Studio
+# CLAUDE.md: Space Designers
 
 Rules and context for every Claude Code session on this project. Read `PRD.md`, `PLAN.md` and `TODO.md` before starting work.
 
 ## Project
-Plotline Studio is an architecture firm website and booking store. Clients save a project (type, city, plot size, floors, budget) and see plans and packages that suit it. Tagline: "Designed to fit your plot."
+Space Designers is an architecture firm website and booking store. Clients save a project (type, city, plot size, floors, budget) and see plans and packages that suit it. Tagline: "Designed to fit your plot."
 
 Roles: visitor, client, admin. Requirements and IDs live in `PRD.md`. The checklist is `TODO.md`.
 

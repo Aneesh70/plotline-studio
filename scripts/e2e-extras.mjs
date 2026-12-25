@@ -154,7 +154,7 @@ try {
   const bytes = new Uint8Array(await res.arrayBuffer());
   check("The brochure is a real PDF (right type, %PDF header, attachment)", res.status === 200 && res.headers.get("content-type") === "application/pdf" && String.fromCharCode(...bytes.slice(0, 5)) === "%PDF-" && res.headers.get("content-disposition").includes("attachment"), `${bytes.length} bytes`);
   const doc = await PDFDocument.load(bytes);
-  check("...with one page, the item's name in its title, and Plotline Studio as author", doc.getPageCount() === 1 && doc.getTitle().includes("Verandah 3BHK Duplex") && doc.getAuthor() === "Plotline Studio", doc.getTitle());
+  check("...with one page, the item's name in its title, and Space Designers as author", doc.getPageCount() === 1 && doc.getTitle().includes("Verandah 3BHK Duplex") && doc.getAuthor() === "Space Designers", doc.getTitle());
   const bundle = await fetch(BASE + "/plans/full-home-bundle-30x40/brochure");
   check("A bundle has a brochure too", bundle.status === 200 && (await PDFDocument.load(new Uint8Array(await bundle.arrayBuffer()))).getPageCount() === 1);
   const sold = await fetch(BASE + "/plans/front-yard-entry-design/brochure");

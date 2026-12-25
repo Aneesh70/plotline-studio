@@ -48,7 +48,7 @@ try {
     const missingAlt = await page.locator("img:not([alt])").count();
     check(`${path} has no image without an alt attribute`, missingAlt === 0, `${missingAlt} missing`);
   }
-  check("Page titles use the site name", (await (async () => { await page.goto(BASE + "/about"); return page.title(); })()).includes("Plotline Studio"));
+  check("Page titles use the site name", (await (async () => { await page.goto(BASE + "/about"); return page.title(); })()).includes("Space Designers"));
 
   // Home ------------------------------------------------------------------------------
   await page.goto(BASE + "/");

@@ -4,7 +4,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell Plotline Studio about your plot and your project. An architect replies within two working days.",
+  description: "Tell Space Designers about your plot and your project. An architect replies within two working days.",
 };
 
 export default function Contact() {
@@ -16,7 +16,8 @@ export default function Contact() {
         <p className="mt-5 max-w-md text-lg text-muted-foreground">
           Share your plot size, city and what you would like to build. An architect will reply within two working days.
         </p>
-        <div className="mt-6"><WhatsAppButton message="Hello Plotline Studio, I would like to talk about my plot." label="Prefer WhatsApp? Message us" /></div>
+        <p className="mt-4 font-mono text-sm text-muted-foreground">Office hours: Monday to Saturday, 8:00 AM to 9:00 PM</p>
+        <div className="mt-6"><WhatsAppButton message="Hello Space Designers, I would like to talk about my plot." label="Prefer WhatsApp? Message us" /></div>
       </div>
       <ContactForm />
     </div>

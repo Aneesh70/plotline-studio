@@ -30,8 +30,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   if (!item) return new Response("Not found", { status: 404 });
 
   const pdf = await PDFDocument.create();
-  pdf.setTitle(safe(`${item.name} | Plotline Studio`));
-  pdf.setAuthor("Plotline Studio");
+  pdf.setTitle(safe(`${item.name} | Space Designers`));
+  pdf.setAuthor("Space Designers");
   pdf.setSubject("Specification sheet");
   const page = pdf.addPage([595, 842]);
   const serif = await pdf.embedFont(StandardFonts.TimesRomanBold);
@@ -42,8 +42,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
 
   page.drawRectangle({ x: M, y: y - 26, width: 22, height: 22, borderColor: INK, borderWidth: 2 });
   page.drawLine({ start: { x: M + 22, y: y - 4 }, end: { x: M + 30, y: y + 4 }, thickness: 2.5, color: TERRA });
-  page.drawText("Plotline Studio", { x: M + 38, y: y - 20, size: 18, font: serif, color: INK });
-  page.drawText("Designed to fit your plot.", { x: 595 - M - sans.widthOfTextAtSize("Designed to fit your plot.", 10), y: y - 18, size: 10, font: sans, color: MUTED });
+  page.drawText("Space Designers", { x: M + 38, y: y - 20, size: 18, font: serif, color: INK });
+  page.drawText("Architects & Planners", { x: 595 - M - sans.widthOfTextAtSize("Architects & Planners", 10), y: y - 18, size: 10, font: sans, color: MUTED });
   y -= 70;
 
   page.drawText(safe(`${KIND[item.kind]}  |  ${item.categories.label}`).toUpperCase(), { x: M, y, size: 9, font: bold, color: MUTED });

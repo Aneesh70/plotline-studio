@@ -1,4 +1,4 @@
-// Seed content for Plotline Studio. Prices in rupees, areas in sq ft.
+// Seed content for Space Designers. Prices in rupees, areas in sq ft.
 // All names, places, reviews and numbers are sample data for the demo.
 
 export const plotSizes = [

@@ -27,7 +27,7 @@ export async function lookupLocation(lat: number, lon: number): Promise<Location
     const url = new URL("/reverse", GEOCODE_BASE);
     url.search = new URLSearchParams({ format: "jsonv2", lat: c.data.lat.toFixed(4), lon: c.data.lon.toFixed(4), zoom: "12", addressdetails: "1" }).toString();
     const res = await fetch(url, {
-      headers: { "user-agent": "PlotlineStudio/1.0 (location lookup)", "accept-language": "en" },
+      headers: { "user-agent": "SpaceDesigners/1.0 (location lookup)", "accept-language": "en" },
       signal: AbortSignal.timeout(6000),
       cache: "no-store",
     });

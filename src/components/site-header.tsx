@@ -23,7 +23,7 @@ export async function SiteHeader() {
             <rect x="4" y="8" width="18" height="18" stroke="#1F2A27" strokeWidth="2" />
             <path d="M22 8 L28 2" stroke="#C4623A" strokeWidth="2.5" strokeLinecap="round" />
           </svg>
-          <span className="font-heading text-xl font-semibold">Plotline Studio</span>
+          <span className="font-heading text-xl font-semibold">Space Designers</span>
         </Link>
         <nav aria-label="Main" className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium">
           {nav.map((n) => (

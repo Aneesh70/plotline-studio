@@ -142,7 +142,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
             </form>
           )}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <WhatsAppButton message={`Hello Plotline Studio, I am interested in "${item.name}" (${item.slug}). Could you tell me more?`} />
+            <WhatsAppButton message={`Hello Space Designers, I am interested in "${item.name}" (${item.slug}). Could you tell me more?`} />
             <a href={`/plans/${item.slug}/brochure`} className="text-[15px] font-semibold underline">Download brochure (PDF)</a>
             <Link href={`/compare?i=${item.slug}`} className="text-[15px] font-semibold underline">Compare with other plans</Link>
           </div>

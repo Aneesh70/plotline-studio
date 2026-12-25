@@ -6,7 +6,7 @@ import { rupees } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "House plans, interiors, landscape design, consultations, site visits and bundles from Plotline Studio.",
+  description: "House plans, interiors, landscape design, consultations, site visits and bundles from Space Designers.",
 };
 
 const services = [

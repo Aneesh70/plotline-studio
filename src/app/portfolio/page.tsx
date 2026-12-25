@@ -5,7 +5,7 @@ import { getPortfolio, getProjectTypes } from "@/lib/data/catalog";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Houses, interiors, landscapes and commercial spaces designed by Plotline Studio.",
+  description: "Houses, interiors, landscapes and commercial spaces designed by Space Designers.",
 };
 
 export default async function Portfolio({ searchParams }: { searchParams: Promise<{ type?: string }> }) {

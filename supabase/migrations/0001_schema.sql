@@ -1,5 +1,5 @@
 -- 0001_schema.sql
--- Plotline Studio: tables, constraints and indexes. Run this first in Supabase > SQL Editor.
+-- Space Designers: tables, constraints and indexes. Run this first in Supabase > SQL Editor.
 
 create extension if not exists pgcrypto;
 

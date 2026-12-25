@@ -10,8 +10,8 @@ const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
-    default: "Plotline Studio | Designed to fit your plot",
-    template: "%s | Plotline Studio",
+    default: "Space Designers | Architects & Planners",
+    template: "%s | Space Designers",
   },
   description:
     "Architecture firm offering house plans, design packages and consultations matched to your plot.",

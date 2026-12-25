@@ -1,4 +1,4 @@
-# Plotline Studio: Build Plan
+# Space Designers: Build Plan
 
 **Written:** 2026-12-21, before any build prompting.
 **Companions:** `PRD.md` (what to build), `TODO.md` (checklist), `CLAUDE.md` (rules).

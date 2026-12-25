@@ -1,11 +1,11 @@
 # Product Requirements Document
 
-## Plotline Studio: Architecture Firm Website and Booking Store
+## Space Designers: Architecture Firm Website and Booking Store
 
 | Document control | |
 |---|---|
 | **Document** | PRD-001 |
-| **Product** | Plotline Studio |
+| **Product** | Space Designers |
 | **Tagline** | Designed to fit your plot. |
 | **Version** | 1.3 |
 | **Date** | 2026-12-21 |
@@ -48,7 +48,7 @@
 
 ## 1. Executive summary
 
-Plotline Studio is an architecture firm that sells ready-made house plans, design packages (architecture, interior, landscape) and consultations, and showcases a portfolio of completed work. The product is a public firm website combined with a booking store.
+Space Designers is an architecture firm that sells ready-made house plans, design packages (architecture, interior, landscape) and consultations, and showcases a portfolio of completed work. The product is a public firm website combined with a booking store.
 
 Its defining capability is **plot-fit**. A client saves their project (type, city, plot size, floors, budget) and the site shows which plans and packages actually suit it, with a "Suits your plot" tag and a filter. AI features answer plot-fit questions and summarise client reviews.
 
@@ -345,7 +345,7 @@ All tables have a UUID primary key plus `created_at` and `updated_at`.
 
 ## 12. Brand and UX principles
 
-- **Name and tagline:** Plotline Studio, "Designed to fit your plot."
+- **Name and tagline:** Space Designers, "Designed to fit your plot."
 - **Palette:** ink `#1F2A27`, paper `#F6F2EA`, terracotta accent `#C4623A`, sage `#8DA399`, stone `#D9D2C5`.
 - **Typography:** serif for headings (Fraunces or Playfair Display), sans-serif for body (Inter or DM Sans), monospace or tabular figures for plot sizes.
 - **Look:** large photography, thin line drawings and dimension lines as dividers, generous white space.
