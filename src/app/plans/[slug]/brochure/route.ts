@@ -1,5 +1,6 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
 import { getPlan } from "@/lib/data/plans";
+import { MARK_PNG_BASE64 } from "@/lib/brand-mark";
 import { rupees, sqft } from "@/lib/format";
 
 const KIND = { plan: "House plan", package: "Package", consultation: "Consultation", bundle: "Bundle" } as const;
@@ -40,9 +41,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const M = 56, W = 595 - M * 2;
   let y = 842 - M;
 
-  page.drawRectangle({ x: M, y: y - 26, width: 22, height: 22, borderColor: INK, borderWidth: 2 });
-  page.drawLine({ start: { x: M + 22, y: y - 4 }, end: { x: M + 30, y: y + 4 }, thickness: 2.5, color: TERRA });
-  page.drawText("Space Designers", { x: M + 38, y: y - 20, size: 18, font: serif, color: INK });
+  const mark = await pdf.embedPng(Buffer.from(MARK_PNG_BASE64, "base64"));
+  page.drawImage(mark, { x: M, y: y - 26, width: 50, height: 26 });
+  page.drawText("Space Designers", { x: M + 60, y: y - 20, size: 18, font: serif, color: INK });
   page.drawText("Architects & Planners", { x: 595 - M - sans.widthOfTextAtSize("Architects & Planners", 10), y: y - 18, size: 10, font: sans, color: MUTED });
   y -= 70;
 
